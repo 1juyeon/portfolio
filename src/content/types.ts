@@ -1,6 +1,13 @@
 export type Locale = "ko" | "en";
 
-export type Figure = "architecture" | "stateDecision" | "versions" | "diagnosticScreens";
+export type Figure = "architecture" | "stateDecision" | "versions" | "diagnosticScreens" | "broadcastScreen";
+
+/** 프로그램 화면 묶음 */
+export type Screens = {
+    caption: string;
+    open: string;
+    items: { src: string; width: number; height: number; title: string; text: string; alt: string }[];
+};
 
 /** 상세 페이지의 한 줄: 왼쪽 이름표 + 오른쪽 문단 또는 목록 */
 export type Row = { label: string; text?: string; items?: string[] };
@@ -90,11 +97,8 @@ export type Content = {
         };
         stateDecision: { caption: string; head: [string, string]; rows: [string, string][] };
         versions: { caption: string; head: [string, string, string]; rows: [string, string, string][] };
-        diagnosticScreens: {
-            caption: string;
-            open: string;
-            items: { src: string; width: number; height: number; title: string; text: string; alt: string }[];
-        };
+        diagnosticScreens: Screens;
+        broadcastScreen: Screens;
     };
     details: Project[];
 };

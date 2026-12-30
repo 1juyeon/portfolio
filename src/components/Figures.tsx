@@ -75,16 +75,16 @@ export function Figure({ name, figures }: { name: FigureName; figures: Content["
             {name === "architecture" && <Architecture d={figures.architecture} />}
             {name === "stateDecision" && <Table {...figures.stateDecision} />}
             {name === "versions" && <Table {...figures.versions} />}
-            {name === "diagnosticScreens" && (
+            {(name === "diagnosticScreens" || name === "broadcastScreen") && (
                 <div className="screens">
-                    {figures.diagnosticScreens.items.map((item) => (
+                    {figures[name].items.map((item) => (
                         <div key={item.src}>
                             <h3>{item.title}</h3>
                             <p>{item.text}</p>
                             <a href={item.src}>
                                 <Image src={item.src} width={item.width} height={item.height} sizes="(max-width: 900px) 100vw, 800px" alt={item.alt} />
                                 <span>
-                                    {figures.diagnosticScreens.open}
+                                    {figures[name].open}
                                     <span className="sr-only"> ({item.title})</span>
                                 </span>
                             </a>

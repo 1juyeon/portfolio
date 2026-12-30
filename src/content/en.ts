@@ -198,6 +198,20 @@ export const en: Content = {
                 ["libcurl", "7.55", "8"],
             ],
         },
+        broadcastScreen: {
+            caption: "Analysis of a fake broadcast stream made for testing. It contains no real broadcast data.",
+            open: "View full size",
+            items: [
+                {
+                    src: "/broadcast/ts-analyze.png",
+                    width: 1800,
+                    height: 998,
+                    title: "Stream analysis",
+                    text: "Selecting the video or audio of a channel on the left shows how much of it is encrypted on the right. Here, the video and audio of channel 101 are both fully encrypted.",
+                    alt: "Stream analysis screen with two channels on the left and 100% encryption for the video and audio of channel 101 on the right",
+                },
+            ],
+        },
         diagnosticScreens: {
             caption: "Run with a fake test camera and sample data; the interface is in Korean. The VMS tab shows a sample list without a server connection, and the name of the integrated product is masked.",
             open: "View full size",
@@ -495,13 +509,19 @@ export const en: Content = {
             ],
         },
         {
-            slug: "utilapp",
-            title: "utilApp",
-            kind: "Broadcast encryption checker, in internal use",
+            slug: "broadcast-checker",
+            title: "Broadcast encryption checker",
+            kind: "Windows program for on-site checks, in internal use",
             role: "Planning and development",
             summary: "A program for checking on site whether a broadcast stream is encrypted and whether viewing entitlements are arriving.",
             stack: ["Qt", "C++", "MPEG-TS"],
             sections: [
+                {
+                    id: "screens",
+                    title: "Screens",
+                    figure: "broadcastScreen",
+                    rows: [],
+                },
                 {
                     id: "what",
                     title: "What it does",

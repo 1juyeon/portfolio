@@ -198,6 +198,20 @@ export const ko: Content = {
                 ["libcurl", "7.55", "8"],
             ],
         },
+        broadcastScreen: {
+            caption: "시험용으로 만든 가짜 방송 신호를 분석한 화면입니다. 실제 방송 정보는 없습니다.",
+            open: "크게 보기",
+            items: [
+                {
+                    src: "/broadcast/ts-analyze.png",
+                    width: 1800,
+                    height: 998,
+                    title: "방송 신호 분석",
+                    text: "왼쪽에서 채널의 영상이나 음성을 고르면, 오른쪽에 암호화된 데이터의 비율이 나옵니다. 아래 화면에서는 101번 채널의 영상과 음성이 모두 암호화됐습니다.",
+                    alt: "방송 신호 분석 화면. 왼쪽은 채널 2개의 목록, 오른쪽은 101번 채널의 영상과 음성 암호화 비율 100%",
+                },
+            ],
+        },
         diagnosticScreens: {
             caption: "시험용 가짜 카메라와 예시 데이터로 실행한 화면입니다. VMS 탭은 서버에 연결하지 않고 예시 목록만 넣었고, 연동 제품 이름은 가렸습니다.",
             open: "크게 보기",
@@ -510,13 +524,19 @@ export const ko: Content = {
             ],
         },
         {
-            slug: "utilapp",
-            title: "utilApp",
-            kind: "방송 암호화 점검 도구, 사내 사용 중",
+            slug: "broadcast-checker",
+            title: "방송 암호화 점검 도구",
+            kind: "현장 점검용 Windows 프로그램, 사내 사용 중",
             role: "기획과 개발 전체",
             summary: "방송 신호가 제대로 암호화됐는지, 시청 권한 정보가 들어오는지 현장에서 확인하는 프로그램입니다.",
             stack: ["Qt", "C++", "MPEG-TS"],
             sections: [
+                {
+                    id: "screens",
+                    title: "화면",
+                    figure: "broadcastScreen",
+                    rows: [],
+                },
                 {
                     id: "what",
                     title: "하는 일",
