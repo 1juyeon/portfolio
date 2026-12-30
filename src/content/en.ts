@@ -47,9 +47,9 @@ export const en: Content = {
         },
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
-            { value: "2 evaluations", label: "national security reviews completed" },
+            { value: "Security verification", label: "met national requirements, issued May 2026" },
             { value: "612 logs", label: "used to check the diagnostic tool" },
-            { value: "17 in 12 days", label: "evaluator findings fixed" },
+            { value: "Security features", label: "session reuse, audit logs, file integrity" },
         ],
     },
     cases: {
@@ -93,9 +93,9 @@ export const en: Content = {
         period: "May 2023 to present",
         items: [
             "Primary engineer for PrivKeeper: development, maintenance and customer technical support.",
-            "Took the main role in two national security evaluations, both completed: security features, submission documents and work with the evaluators.",
+            "Took the main role in obtaining a national security function verification: security features, submission documents and work with the evaluators.",
             "Worked with customers, device vendors and partners by sending clear symptoms, reproduction steps and logs, then narrowing down causes together.",
-            "Supported Good Software (GS) certification for a video anonymization product in C# during my first months.",
+            "In my first months, took over and completed Good Software (GS) certification for a video anonymization product in C#, part of a government project.",
             "Contributing to the LLM part of a government R&D project that uses vision language models.",
         ],
         educationTitle: "Education, training and licenses",
@@ -340,7 +340,7 @@ export const en: Content = {
                 {
                     id: "security",
                     title: "Meeting national security requirements",
-                    lead: "I took the main role in two evaluations required for public sector sales in Korea, the security conformity review and the security function verification: implementation, documents and work with the evaluators. The design direction was agreed as a team, and I did the detailed design and implementation.",
+                    lead: "I took the main role in obtaining the security function verification required for public sector sales in Korea: implementation, documents and work with the evaluators. The design direction was agreed as a team, and I did the detailed design and implementation.",
                     rows: [
                         {
                             label: "Built",
@@ -357,7 +357,7 @@ export const en: Content = {
                         },
                         {
                             label: "Result",
-                            text: "The conformity review was completed in April 2025, and the security function verification was issued in May 2026. I fixed all 17 evaluator findings in 12 days.",
+                            text: "An outside body checked the implementation against the requirements by April 2025. The formal evaluation followed, and the security function verification was issued in May 2026. Following the evaluators' findings, I blocked reuse of logged-out sessions, added missing audit records and widened the integrity checks.",
                         },
                     ],
                     links: [{ label: "Notes on key separation and failure states (Korean)", href: `${BLOG}/note/note-kek-dek-runtime-master-password/` }],
