@@ -215,7 +215,7 @@ export const en: Content = {
                         {
                             label: "What I worked on",
                             items: [
-                                "Took over a product in development since 2019. I am now the only developer on the web server and the C++ module. A single site manages from under 100 to about 800 devices.",
+                                "Took over a product in development since 2019. I am the only developer on the web server and the C++ module. A single site manages from under 100 to about 800 devices.",
                                 "Added two network switch vendors and fixed password change failures on Linux and Windows servers.",
                                 "Changed both the Java web server and the C++ module, and traced failures that cross the two.",
                                 "Documented installation, deployment order and troubleshooting steps.",
@@ -345,7 +345,7 @@ export const en: Content = {
                         {
                             label: "Built",
                             items: [
-                                "Integrity checks that detect modified files. I also extended a colleague's self-test feature to run every five minutes in operation.",
+                                "Integrity checks that detect modified files, verification of update files, and self-tests that run every five minutes in operation.",
                                 "Separate keys: one encrypts device passwords, another protects that key. This was the hardest part, and I asked the evaluators about the expected approach before building it.",
                                 "New session ID at login, no reuse of logged-out sessions.",
                                 "A check that each session matches the login state held on the server. Copying a session value is not enough, even from the same IP address.",
