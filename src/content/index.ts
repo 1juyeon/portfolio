@@ -5,6 +5,7 @@ import type { Content, Locale } from "./types";
 export const locales: Locale[] = ["ko", "en"];
 export const SITE_URL = "https://1juyeon-portfolio.vercel.app";
 export const EMAIL = "wjy6454@naver.com";
+export const PHONE = "010-4332-6454";
 export const GITHUB = "https://github.com/1juyeon";
 export const BLOG = "https://1juyeon.github.io/";
 

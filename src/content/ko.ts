@@ -21,6 +21,7 @@ export const ko: Content = {
         result: "결과",
         allPosts: "블로그 전체 보기",
         email: "이메일",
+        phone: "휴대폰",
         blog: "블로그",
     },
     nav: [
@@ -81,7 +82,7 @@ export const ko: Content = {
         title: "AI 활용",
         note: "코드는 AI로 빠르게 만들고, 기준과 확인은 직접 맡습니다.",
         rows: [
-            { label: "AI에 맡기는 일", text: "코드 작성, 규격과 자료 조사, 시험 코드 작성을 맡깁니다. 카메라 진단 도구의 코드는 Claude Code로 작성했습니다." },
+            { label: "AI에 맡기는 일", text: "코드 작성, 규격과 자료 조사, 시험 코드 작성을 맡깁니다. 카메라 진단 도구와 고객 문의 분류 도구를 이렇게 개발했습니다." },
             { label: "직접 정하는 일", text: "무엇을 만들지, 어떤 기능을 뺄지, 무엇을 성공으로 볼지 정합니다. 진단 도구는 카메라의 응답이 아니라 새 비밀번호로 다시 로그인되는지를 성공 기준으로 삼았습니다." },
             { label: "확인하는 방법", text: "가짜 카메라로 반복 시험하고, 실제 카메라에서 직접 눌러 보고, 제품 로그 612건의 원본과 대조했습니다." },
         ],
@@ -198,6 +199,44 @@ export const ko: Content = {
                 ["libcurl", "7.55", "8"],
             ],
         },
+        productScreens: {
+            caption: "제품 매뉴얼에 실린 화면이라 지금 버전과 다를 수 있습니다. 화면의 기본 틀은 제가 맡기 전에 만들어졌고, 장비 수는 가렸습니다.",
+            open: "크게 보기",
+            items: [
+                {
+                    src: "/privkeeperp/home.png",
+                    width: 1004,
+                    height: 370,
+                    title: "첫 화면",
+                    text: "다음 변경 일정과 등록된 장비 수를 보여주고, 주요 메뉴로 바로 이동합니다.",
+                    alt: "첫 화면. 일정 관리, 변경 이력, 생성 규칙, 예외 장치, 계정 관리, 장치 현황 메뉴",
+                },
+                {
+                    src: "/privkeeperp/schedule.png",
+                    width: 1003,
+                    height: 359,
+                    title: "비밀번호 변경 일정",
+                    text: "장비 그룹마다 변경 주기와 시간을 정하면 비밀번호가 자동으로 바뀝니다.",
+                    alt: "비밀번호 변경 일정 추가 화면. 변경 주기, 시간, 적용 그룹 입력 칸",
+                },
+                {
+                    src: "/privkeeperp/rule.png",
+                    width: 1472,
+                    height: 662,
+                    title: "비밀번호 생성 규칙",
+                    text: "새 비밀번호의 길이와 꼭 들어가야 할 문자 종류를 정합니다.",
+                    alt: "비밀번호 생성 규칙 추가 화면. 최소·최대 길이와 문자 종류 선택 칸",
+                },
+                {
+                    src: "/privkeeperp/history.png",
+                    width: 1003,
+                    height: 285,
+                    title: "비밀번호 변경 이력",
+                    text: "언제 어떤 변경이 있었는지 기간과 종류로 찾고, 엑셀로 내려받습니다.",
+                    alt: "비밀번호 변경 이력 화면. 기간 검색과 이력 목록",
+                },
+            ],
+        },
         broadcastScreen: {
             caption: "시험용으로 만든 가짜 방송 신호를 분석한 화면입니다. 실제 방송 정보는 없습니다.",
             open: "크게 보기",
@@ -276,6 +315,12 @@ export const ko: Content = {
                             ],
                         },
                     ],
+                },
+                {
+                    id: "screens",
+                    title: "화면",
+                    figure: "productScreens",
+                    rows: [],
                 },
                 {
                     id: "state",
@@ -428,7 +473,7 @@ export const ko: Content = {
             period: "2026.09 ~ 2026.11",
             role: "기획, 판정 기준 설계, 실제 장비 시험. 코드는 AI로 작성",
             summary: "비밀번호 변경이 실제로 반영됐는지, 안 됐다면 어느 단계에서 막혔는지 찾아주는 Windows 프로그램입니다.",
-            stack: ["C#", "WPF", "ONVIF", "SUNAPI", "Claude Code"],
+            stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
             sections: [
                 {
                     id: "screens",

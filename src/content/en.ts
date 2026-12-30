@@ -21,6 +21,7 @@ export const en: Content = {
         result: "Result",
         allPosts: "All posts",
         email: "Email",
+        phone: "Phone",
         blog: "Blog",
     },
     nav: [
@@ -81,7 +82,7 @@ export const en: Content = {
         title: "Working with AI",
         note: "AI writes code quickly. I set the criteria and check the results.",
         rows: [
-            { label: "What I hand to AI", text: "Writing code, looking up specifications and writing tests. The code of the camera diagnostic tool was written with Claude Code." },
+            { label: "What I hand to AI", text: "Writing code, looking up specifications and writing tests. I built the camera diagnostic tool and the customer inquiry classifier this way." },
             { label: "What I decide", text: "What to build, what to leave out and what counts as success. For the diagnostic tool, success means logging in again with the new password, not a normal response from the camera." },
             { label: "How I check", text: "Repeated tests against a fake camera, hands-on tests with real cameras, and a comparison with the original records of 612 product log entries." },
         ],
@@ -198,6 +199,44 @@ export const en: Content = {
                 ["libcurl", "7.55", "8"],
             ],
         },
+        productScreens: {
+            caption: "From the product manual, so the current version may differ. The basic interface was designed before I joined, and the device count is hidden. The interface is in Korean.",
+            open: "View full size",
+            items: [
+                {
+                    src: "/privkeeperp/home.png",
+                    width: 1004,
+                    height: 370,
+                    title: "Home",
+                    text: "Shows the next scheduled change and the number of devices, with shortcuts to the main menus.",
+                    alt: "Home screen with menus for schedules, history, rules, exceptions, accounts and devices",
+                },
+                {
+                    src: "/privkeeperp/schedule.png",
+                    width: 1003,
+                    height: 359,
+                    title: "Password change schedule",
+                    text: "Set how often and when to change passwords for each device group, and the product does it automatically.",
+                    alt: "Form for adding a schedule with interval, time and device group",
+                },
+                {
+                    src: "/privkeeperp/rule.png",
+                    width: 1472,
+                    height: 662,
+                    title: "Password rules",
+                    text: "Sets the length of new passwords and the kinds of characters they must contain.",
+                    alt: "Form for adding a password rule with length and character types",
+                },
+                {
+                    src: "/privkeeperp/history.png",
+                    width: 1003,
+                    height: 285,
+                    title: "Change history",
+                    text: "Searches past changes by period and type, and exports them to Excel.",
+                    alt: "Password change history with a date search and a list of records",
+                },
+            ],
+        },
         broadcastScreen: {
             caption: "Analysis of a fake broadcast stream made for testing. It contains no real broadcast data.",
             open: "View full size",
@@ -276,6 +315,12 @@ export const en: Content = {
                             ],
                         },
                     ],
+                },
+                {
+                    id: "screens",
+                    title: "Screens",
+                    figure: "productScreens",
+                    rows: [],
                 },
                 {
                     id: "state",
@@ -425,7 +470,7 @@ export const en: Content = {
             period: "Sep to Nov 2026",
             role: "Planning, verdict criteria and tests on real devices. Code written with AI",
             summary: "A Windows program that shows whether a password change really took effect and, if not, which step stopped it.",
-            stack: ["C#", "WPF", "ONVIF", "SUNAPI", "Claude Code"],
+            stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
             sections: [
                 {
                     id: "screens",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BLOG, EMAIL, getContent, GITHUB, pathFor, RESUME_URL } from "@/content";
+import { BLOG, EMAIL, getContent, GITHUB, pathFor, PHONE, RESUME_URL } from "@/content";
 import type { Locale } from "@/content/types";
 
 export function Header({ locale, path = "" }: { locale: Locale; path?: string }) {
@@ -43,8 +43,14 @@ export function Contact({ locale }: { locale: Locale }) {
                 <dl>
                     <div>
                         <dt>{ui.email}</dt>
-                        <dd className="mail">
+                        <dd>
                             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{ui.phone}</dt>
+                        <dd>
+                            <a href={`tel:${PHONE}`}>{PHONE}</a>
                         </dd>
                     </div>
                     {links.map((link) => (

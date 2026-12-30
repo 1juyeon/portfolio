@@ -164,7 +164,6 @@ tbody th { font-weight: 500; }
 .contact dl > div:last-child { border-bottom: 1px solid #2b6257; }
 .contact dt { color: #b9d3cb; font-size: 0.9375rem; }
 .contact dd a { color: inherit; text-decoration-color: #7fb5a7; }
-.contact .mail { font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 600; line-height: 1.4; }
 
 @media (max-width: 860px) {
     .band, .contact-row, .detail-body.has-toc { grid-template-columns: minmax(0, 1fr); }
