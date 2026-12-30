@@ -28,19 +28,34 @@ export function Header({ locale, path = "" }: { locale: Locale; path?: string })
 
 export function Contact({ locale }: { locale: Locale }) {
     const { contact, ui } = getContent(locale);
+    const links = [
+        { label: ui.blog, href: BLOG },
+        { label: "GitHub", href: GITHUB },
+        ...(RESUME_URL ? [{ label: ui.resume, href: RESUME_URL }] : []),
+    ];
     return (
         <footer className="contact" id="contact">
-            <div className="wrap">
-                <h2>{contact.title}</h2>
-                <p>{contact.text}</p>
-                <a className="mail" href={`mailto:${EMAIL}`}>
-                    {EMAIL}
-                </a>
-                <p className="contact-links">
-                    <a href={BLOG}>{ui.blog}</a>
-                    <a href={GITHUB}>GitHub</a>
-                    {RESUME_URL && <a href={RESUME_URL}>{ui.resume}</a>}
-                </p>
+            <div className="wrap contact-row">
+                <div>
+                    <h2>{contact.title}</h2>
+                    <p>{contact.text}</p>
+                </div>
+                <dl>
+                    <div>
+                        <dt>{ui.email}</dt>
+                        <dd className="mail">
+                            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                        </dd>
+                    </div>
+                    {links.map((link) => (
+                        <div key={link.href}>
+                            <dt>{link.label}</dt>
+                            <dd>
+                                <a href={link.href}>{link.href.replace(/^https:\/\/|\/$/g, "")}</a>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </footer>
     );

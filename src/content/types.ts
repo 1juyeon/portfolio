@@ -1,6 +1,6 @@
 export type Locale = "ko" | "en";
 
-export type Figure = "architecture" | "stateDecision" | "versions" | "ragFlow" | "diagnosticScreens";
+export type Figure = "architecture" | "stateDecision" | "versions" | "diagnosticScreens";
 
 /** 상세 페이지의 한 줄: 왼쪽 이름표 + 오른쪽 문단 또는 목록 */
 export type Row = { label: string; text?: string; items?: string[] };
@@ -55,6 +55,13 @@ export type Content = {
         items: { id: string; title: string; text: string; result: string }[];
     };
     projects: { title: string; otherTitle: string; note: string };
+    ai: {
+        title: string;
+        note: string;
+        rows: { label: string; text: string }[];
+        example: { title: string; text: string };
+        links: { slug: string; label: string }[];
+    };
     career: {
         title: string;
         company: string;
@@ -83,7 +90,6 @@ export type Content = {
         };
         stateDecision: { caption: string; head: [string, string]; rows: [string, string][] };
         versions: { caption: string; head: [string, string, string]; rows: [string, string, string][] };
-        ragFlow: { caption: string; steps: string[] };
         diagnosticScreens: {
             caption: string;
             open: string;

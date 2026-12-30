@@ -147,19 +147,27 @@ tbody th { font-weight: 500; }
 .down span { position: absolute; left: calc(50% + 0.75rem); top: 50%; translate: 0 -50%; color: var(--accent); font-weight: 600; }
 .down-long { flex: 1; min-height: 2rem; }
 .arch-paths > div:first-child > .down:first-child { height: 2.75rem; }
-.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: step; }
-.flow li { counter-increment: step; padding-top: 0.6rem; border-top: 2px solid var(--accent); font-weight: 500; line-height: 1.5; }
-.flow li::before { content: counter(step); display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
 
-/* 연락처 */
-.contact { margin-top: 2rem; padding-block: 4rem; border-top: 1px solid var(--line); background: var(--panel); }
-.contact p { margin-top: 0.5rem; color: var(--muted); }
-.mail { display: inline-block; margin-top: 1rem; font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 600; }
-.contact-links { display: flex; gap: 1.5rem; }
-.contact .contact-links { margin-top: 1.25rem; }
+/* AI 활용 */
+.ai-rows > div:first-child { padding-top: 0; }
+.ai-example { margin-top: 1.5rem; padding: 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.ai-example p { margin-top: 0.6rem; color: var(--muted); }
+.ai-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; }
+
+/* 연락처: 밝은 화면과 어두운 화면 모두 짙은 초록 바탕 */
+.contact { margin-top: 2rem; padding-block: 4.5rem; background: #0b3f35; color: #f2f8f6; }
+.contact :focus-visible { outline-color: #f2f8f6; }
+.contact-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem 4rem; align-items: start; }
+.contact h2 { font-size: clamp(1.75rem, 3.5vw, 2.35rem); }
+.contact p { margin-top: 0.9rem; max-width: 22rem; color: #b9d3cb; }
+.contact dl > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid #2b6257; }
+.contact dl > div:last-child { border-bottom: 1px solid #2b6257; }
+.contact dt { color: #b9d3cb; font-size: 0.9375rem; }
+.contact dd a { color: inherit; text-decoration-color: #7fb5a7; }
+.contact .mail { font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 600; line-height: 1.4; }
 
 @media (max-width: 860px) {
-    .band, .detail-body.has-toc { grid-template-columns: minmax(0, 1fr); }
+    .band, .contact-row, .detail-body.has-toc { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-block: 3rem; gap: 2.5rem; }
     .band { gap: 1.75rem; padding-block: 3rem; }
     .facts { grid-template-columns: 1fr 1fr; }
@@ -177,7 +185,9 @@ tbody th { font-weight: 500; }
     .cases, .projects li, .rows > div, .rows-strong > div { grid-template-columns: minmax(0, 1fr); }
     .cases { gap: 2.25rem; }
     .meta > div { grid-template-columns: 5rem minmax(0, 1fr); }
-    .figure { padding: 1.1rem; }
+    .figure, .ai-example { padding: 1.1rem; }
+    .contact { padding-block: 3rem; }
+    .contact dl > div { grid-template-columns: minmax(0, 1fr); }
     /* 좁은 화면에서는 DB를 서버 위 오른쪽에 두어 SSH 선과 겹치지 않게 합니다. */
     .arch-paths { gap: 1rem; }
     .arch-server { display: block; }
@@ -188,7 +198,6 @@ tbody th { font-weight: 500; }
     .arch-db::before { right: 50%; top: 100%; width: 1px; height: 2rem; }
     .arch-paths { grid-template-columns: 1fr 1fr; }
     .node { padding: 0.65rem 0.7rem; }
-    .flow { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

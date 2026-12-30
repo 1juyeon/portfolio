@@ -75,13 +75,6 @@ export function Figure({ name, figures }: { name: FigureName; figures: Content["
             {name === "architecture" && <Architecture d={figures.architecture} />}
             {name === "stateDecision" && <Table {...figures.stateDecision} />}
             {name === "versions" && <Table {...figures.versions} />}
-            {name === "ragFlow" && (
-                <ol className="flow">
-                    {figures.ragFlow.steps.map((step) => (
-                        <li key={step}>{step}</li>
-                    ))}
-                </ol>
-            )}
             {name === "diagnosticScreens" && (
                 <div className="screens">
                     {figures.diagnosticScreens.items.map((item) => (

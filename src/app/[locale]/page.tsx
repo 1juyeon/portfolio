@@ -99,6 +99,34 @@ export default function HomePage({ params: { locale } }: Props) {
                     </div>
                 </section>
 
+                <section className="wrap band" id="ai">
+                    <div>
+                        <h2>{c.ai.title}</h2>
+                        <p className="band-note">{c.ai.note}</p>
+                    </div>
+                    <div>
+                        <dl className="rows rows-strong ai-rows">
+                            {c.ai.rows.map((row) => (
+                                <div key={row.label}>
+                                    <dt>{row.label}</dt>
+                                    <dd>{row.text}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <div className="ai-example">
+                            <h3>{c.ai.example.title}</h3>
+                            <p>{c.ai.example.text}</p>
+                        </div>
+                        <ul className="ai-links">
+                            {c.ai.links.map((link) => (
+                                <li key={link.slug}>
+                                    <Link href={pathFor(locale, `/projects/${link.slug}`)}>{link.label}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
                 <section className="wrap band" id="career">
                     <div>
                         <h2>{c.career.title}</h2>

@@ -26,6 +26,7 @@ export const en: Content = {
     nav: [
         { id: "cases", label: "Case studies" },
         { id: "projects", label: "Projects" },
+        { id: "ai", label: "AI" },
         { id: "career", label: "Experience" },
         { id: "writing", label: "Writing" },
         { id: "contact", label: "Contact" },
@@ -38,7 +39,7 @@ export const en: Content = {
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
             { value: "Security verification", label: "met national requirements, issued May 2026" },
-            { value: "612 logs", label: "used to check the diagnostic tool" },
+            { value: "612 logs", label: "used to check a diagnostic tool built with AI" },
             { value: "Security features", label: "session reuse, audit logs, file integrity" },
         ],
     },
@@ -76,6 +77,20 @@ export const en: Content = {
         otherTitle: "Other projects",
         note: "The source for company products and internal tools is private, so these pages explain the structure and the reasoning instead.",
     },
+    ai: {
+        title: "Working with AI",
+        note: "AI writes code quickly. I set the criteria and check the results.",
+        rows: [
+            { label: "What I hand to AI", text: "Writing code, looking up specifications and writing tests. The code of the camera diagnostic tool was written with Claude Code." },
+            { label: "What I decide", text: "What to build, what to leave out and what counts as success. For the diagnostic tool, success means logging in again with the new password, not a normal response from the camera." },
+            { label: "How I check", text: "Repeated tests against a fake camera, hands-on tests with real cameras, and a comparison with the original records of 612 product log entries." },
+        ],
+        example: { title: "Correcting a guess", text: "The AI once made the tool label PTZ control permission “unsupported” based on a single camera. I asked for the evidence, collected the response from the real camera again, and had the guessed verdict fixed." },
+        links: [
+            { slug: "camera-diagnostic", label: "Camera password change diagnostics" },
+            { slug: "aiauto", label: "Customer inquiry classifier" },
+        ],
+    },
     career: {
         title: "Experience and education",
         company: "CoreTrust",
@@ -109,7 +124,8 @@ export const en: Content = {
             { name: "OpenSSL, libcurl, gSOAP", where: "Custom Windows builds, upgrades, TLS and Digest authentication problems" },
             { name: "ONVIF, SUNAPI, SSH", where: "Cameras, Linux servers and network switches" },
             { name: "Go, C#, Qt", where: "Three diagnostic and inspection tools" },
-            { name: "Python, ChromaDB, FAISS", where: "Inquiry classification tool and safety guide search prototype" },
+            { name: "Python, FAISS, Gemini, GPT", where: "Tool that classifies customer inquiries and drafts replies" },
+            { name: "Claude Code, ChatGPT", where: "Writing code, research and tests" },
         ],
     },
     writing: {
@@ -219,10 +235,6 @@ export const en: Content = {
                     alt: "Log analysis tab with one success and two failures, each with its reason",
                 },
             ],
-        },
-        ragFlow: {
-            caption: "From documents to recommendations and reports",
-            steps: ["Read PDF, DOCX, MD", "Split by procedure", "Tag event, facility, phase", "Filter, then search", "Write recommendations", "Write six report types"],
         },
     },
     details: [
@@ -397,9 +409,9 @@ export const en: Content = {
             title: "Camera password change diagnostics",
             kind: "Diagnostic tool for field installers",
             period: "Sep to Nov 2026",
-            role: "Design and development",
+            role: "Planning, verdict criteria and tests on real devices. Code written with AI",
             summary: "A Windows program that shows whether a password change really took effect and, if not, which step stopped it.",
-            stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
+            stack: ["C#", "WPF", "ONVIF", "SUNAPI", "Claude Code"],
             sections: [
                 {
                     id: "screens",
@@ -426,6 +438,10 @@ export const en: Content = {
                     id: "verify",
                     title: "Verification",
                     rows: [
+                        {
+                            label: "Checking AI code",
+                            text: "I found verdicts the AI had added without evidence and had them removed. When the result cannot be known, the tool says so instead of reporting success or failure.",
+                        },
                         { label: "Without devices", text: "A fake camera server lets me check repeatedly that verdicts have not changed." },
                         {
                             label: "Against real logs",
@@ -510,7 +526,7 @@ export const en: Content = {
             title: "Customer inquiry classifier",
             kind: "Internal AI training project",
             period: "Apr to Sep 2025",
-            role: "Most of the design and development",
+            role: "Most of the design and development. Code written with the help of AI",
             summary: "A tool that classifies PrivKeeper P customer inquiries, finds similar past cases and drafts a reply.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
@@ -530,41 +546,6 @@ export const en: Content = {
                         { label: "Status", text: "Finished as a training project. It was not adopted for real customer inquiries." },
                     ],
                     links: [{ label: "Changing the vector search (Korean)", href: `${BLOG}/note/note-streamlit-vector-search-faiss/` }],
-                },
-            ],
-        },
-        {
-            slug: "cctv",
-            title: "Safety guide search and report writer",
-            kind: "RAG prototype",
-            role: "Design and development of search and generation",
-            summary: "Given a situation such as a fall or a fire, it finds the relevant procedure in safety guides and writes recommendations and reports.",
-            stack: ["Python", "ChromaDB", "sentence-transformers", "Ollama"],
-            sections: [
-                {
-                    id: "design",
-                    title: "Design",
-                    figure: "ragFlow",
-                    rows: [
-                        {
-                            label: "Splitting documents",
-                            text: "Cutting by length alone breaks procedures that run from reporting to first aid to record keeping. I split at headings and sentences first, and kept numbered procedures together where possible.",
-                        },
-                        {
-                            label: "Search",
-                            text: "A sentence about someone collapsing matches both nursing home and daycare documents. The search filters by event and facility first, then looks for similar meaning. If nothing is found, it relaxes only some of the filters.",
-                        },
-                        {
-                            label: "Generation",
-                            text: "If the local LLM does not respond or returns a broken format, a rule-based report takes its place. This also makes it possible to test search and reports without an LLM.",
-                        },
-                    ],
-                },
-                {
-                    id: "status",
-                    title: "Current state",
-                    rows: [{ label: "Limits", text: "This is a prototype that works from input to report. Search accuracy has not yet been measured. Scanned PDFs need separate text recognition." }],
-                    links: [{ label: "Design notes (Korean)", href: `${BLOG}/note/note-safety-guide-rag-report-prototype/` }],
                 },
             ],
         },

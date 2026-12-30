@@ -26,6 +26,7 @@ export const ko: Content = {
     nav: [
         { id: "cases", label: "대표 사례" },
         { id: "projects", label: "프로젝트" },
+        { id: "ai", label: "AI 활용" },
         { id: "career", label: "경력" },
         { id: "writing", label: "글" },
         { id: "contact", label: "연락처" },
@@ -38,7 +39,7 @@ export const ko: Content = {
         facts: [
             { value: "Java 8 → 25", label: "Spring 3 → 7까지 함께 전환" },
             { value: "보안기능 확인서", label: "국가 보안 요구사항 충족, 2026년 5월 발급" },
-            { value: "로그 612건", label: "진단 도구의 판정을 원본과 대조" },
+            { value: "로그 612건", label: "AI와 만든 진단 도구의 판정을 원본과 대조" },
             { value: "보안 기능 구현", label: "세션 재사용 차단, 감사 기록, 무결성 검사" },
         ],
     },
@@ -76,6 +77,20 @@ export const ko: Content = {
         otherTitle: "그 밖의 프로젝트",
         note: "회사 제품과 사내 도구는 소스를 공개할 수 없어, 구조와 판단 근거를 글로 정리했습니다.",
     },
+    ai: {
+        title: "AI 활용",
+        note: "코드는 AI로 빠르게 만들고, 기준과 확인은 직접 맡습니다.",
+        rows: [
+            { label: "AI에 맡기는 일", text: "코드 작성, 규격과 자료 조사, 시험 코드 작성을 맡깁니다. 카메라 진단 도구의 코드는 Claude Code로 작성했습니다." },
+            { label: "직접 정하는 일", text: "무엇을 만들지, 어떤 기능을 뺄지, 무엇을 성공으로 볼지 정합니다. 진단 도구는 카메라의 응답이 아니라 새 비밀번호로 다시 로그인되는지를 성공 기준으로 삼았습니다." },
+            { label: "확인하는 방법", text: "가짜 카메라로 반복 시험하고, 실제 카메라에서 직접 눌러 보고, 제품 로그 612건의 원본과 대조했습니다." },
+        ],
+        example: { title: "AI의 추측을 바로잡은 사례", text: "AI가 카메라 한 대의 결과만 보고 PTZ 제어 권한을 “미지원”으로 표시하도록 만든 적이 있습니다. 근거를 묻고 실제 카메라의 응답을 다시 받아 확인한 뒤, 추측으로 넣은 판정을 고치게 했습니다." },
+        links: [
+            { slug: "camera-diagnostic", label: "카메라 비밀번호 변경 진단 도구" },
+            { slug: "aiauto", label: "고객 문의 분류 도구" },
+        ],
+    },
     career: {
         title: "경력과 학력",
         company: "코어트러스트",
@@ -109,7 +124,8 @@ export const ko: Content = {
             { name: "OpenSSL, libcurl, gSOAP", where: "Windows용 직접 빌드, 버전 교체, TLS와 Digest 인증 문제 분석" },
             { name: "ONVIF, SUNAPI, SSH", where: "카메라, Linux 서버, 네트워크 스위치 연동" },
             { name: "Go, C#, Qt", where: "진단과 점검 도구 3종" },
-            { name: "Python, ChromaDB, FAISS", where: "문의 분류 도구와 안전 가이드 검색 프로토타입" },
+            { name: "Python, FAISS, Gemini, GPT", where: "고객 문의 분류와 답변 초안 작성 도구" },
+            { name: "Claude Code, ChatGPT", where: "코드 작성, 자료 조사, 시험 작성" },
         ],
     },
     writing: {
@@ -219,10 +235,6 @@ export const ko: Content = {
                     alt: "로그 분석 탭. 성공 1건과 실패 2건의 이유를 보여주는 표",
                 },
             ],
-        },
-        ragFlow: {
-            caption: "문서를 읽어 권고와 보고서를 만드는 순서",
-            steps: ["PDF, DOCX, MD 읽기", "절차 단위로 나누기", "사건, 시설, 단계 표시", "조건으로 거른 뒤 검색", "행동 권고 생성", "보고서 6종 생성"],
         },
     },
     details: [
@@ -400,9 +412,9 @@ export const ko: Content = {
             title: "카메라 비밀번호 변경 진단 도구",
             kind: "현장 설치 인원을 위한 진단 도구",
             period: "2026.09 ~ 2026.11",
-            role: "설계와 개발 전체",
+            role: "기획, 판정 기준 설계, 실제 장비 시험. 코드는 AI로 작성",
             summary: "비밀번호 변경이 실제로 반영됐는지, 안 됐다면 어느 단계에서 막혔는지 찾아주는 Windows 프로그램입니다.",
-            stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
+            stack: ["C#", "WPF", "ONVIF", "SUNAPI", "Claude Code"],
             sections: [
                 {
                     id: "screens",
@@ -432,6 +444,10 @@ export const ko: Content = {
                     id: "verify",
                     title: "검증",
                     rows: [
+                        {
+                            label: "AI가 쓴 코드 확인",
+                            text: "AI가 근거 없이 넣은 판정을 찾아 빼고, 알 수 없는 경우는 성공이나 실패로 단정하지 않고 “판별 불가”로 표시하게 했습니다.",
+                        },
                         {
                             label: "장비 없이 시험",
                             text: "가짜 카메라 서버를 만들어 판정이 바뀌지 않았는지 반복해서 확인합니다.",
@@ -528,7 +544,7 @@ export const ko: Content = {
             title: "고객 문의 분류 도구",
             kind: "사내 AI 역량강화 과제",
             period: "2025.04 ~ 2025.09",
-            role: "설계와 개발 대부분",
+            role: "설계와 개발 대부분. 코드는 AI를 활용해 작성",
             summary: "PrivKeeper P 고객 문의의 유형을 나누고, 비슷한 과거 사례를 찾아 답변 초안을 만드는 도구입니다.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
@@ -548,41 +564,6 @@ export const ko: Content = {
                         { label: "현재 상태", text: "역량강화 과제로 마쳤고, 실제 문의 업무에는 적용하지 않았습니다." },
                     ],
                     links: [{ label: "벡터 검색 방식을 바꾼 기록", href: `${BLOG}/note/note-streamlit-vector-search-faiss/` }],
-                },
-            ],
-        },
-        {
-            slug: "cctv",
-            title: "안전 가이드 검색과 보고서 생성",
-            kind: "RAG 프로토타입",
-            role: "검색과 생성 과정 설계, 개발",
-            summary: "낙상이나 화재 같은 상황을 입력하면 안전 가이드에서 관련 절차를 찾아 행동 권고와 보고서를 만드는 프로그램입니다.",
-            stack: ["Python", "ChromaDB", "sentence-transformers", "Ollama"],
-            sections: [
-                {
-                    id: "design",
-                    title: "설계",
-                    figure: "ragFlow",
-                    rows: [
-                        {
-                            label: "문서 나누기",
-                            text: "글자 수로만 자르면 신고, 응급조치, 기록으로 이어지는 절차가 끊깁니다. 제목과 문장 경계를 우선하고 번호가 붙은 절차는 되도록 한 덩어리로 남겼습니다.",
-                        },
-                        {
-                            label: "검색",
-                            text: "사람이 쓰러졌다는 문장은 요양시설과 어린이집 문서에서 모두 비슷하게 나옵니다. 사건과 시설 종류로 먼저 거른 뒤 뜻이 가까운 내용을 찾습니다. 결과가 없으면 일부 조건만 풀어 다시 찾습니다.",
-                        },
-                        {
-                            label: "생성",
-                            text: "로컬 LLM이 응답하지 않거나 형식이 깨지면 규칙 기반 보고서로 대신합니다. 이 구조 덕분에 LLM 없이도 검색과 보고서 과정을 시험할 수 있습니다.",
-                        },
-                    ],
-                },
-                {
-                    id: "status",
-                    title: "현재 상태",
-                    rows: [{ label: "한계", text: "입력부터 보고서까지 동작하는 프로토타입입니다. 검색 정확도를 수치로 평가한 결과는 아직 없습니다. 스캔한 PDF는 별도의 문자 인식이 필요합니다." }],
-                    links: [{ label: "설계 과정을 정리한 기록", href: `${BLOG}/note/note-safety-guide-rag-report-prototype/` }],
                 },
             ],
         },
