@@ -1,36 +1,21 @@
-# Personal Portfolio (2023)
+# 원주연 포트폴리오
 
-My personal portfolio. Created with **Next.js 13+** and **Tailwind CSS**. Self hosted with Coolify.
+https://1juyeon-portfolio.vercel.app
 
-## ⮕ [https://fatiharapoglu.com.tr](https://fatiharapoglu.com.tr)
+Next.js 14로 만든 정적 사이트입니다.
 
-## Helper Dependencies
+## 실행
 
--   [TypeScript](https://www.typescriptlang.org/) for types.
--   [Framer Motion](https://www.framer.com/motion/) animation components and utilities.
--   [Formik](https://formik.org/) form management utilities.
--   [Next-intl](https://next-intl-docs.vercel.app/) for i18n.
--   [React-svg](https://www.npmjs.com/package/react-svg/) for converting SVGs into react components.
--   [React-tilt](https://www.npmjs.com/package/react-tilt/) for tilting effect.
--   [React-toastify](https://fkhadra.github.io/react-toastify/introduction/) for component ready react snackbar.
--   [Eslint](https://eslint.org/) for linting.
--   [Prettier](https://prettier.io/) for formatting.
--   [Sass](https://sass-lang.com/) for SCSS.
+```bash
+npm install
+npm run dev
+```
 
-## Acknowledgements
+## 내용 고치기
 
--   [Google Fonts](https://fonts.google.com/) (Oxygen and Roboto Mono fonts provider)
--   [Ignis](https://dribbble.com/ignis) ("f" logo provider)
--   [Simple Icons](https://simpleicons.org/) (SVG Icons provider)
--   [Slawomir Chodnicki](https://medium.com/@twineworks) (Starfield animation provider)
--   [Brittany Chiang](https://brittanychiang.com/) (Design inspired by)
+- 한국어: `src/content/ko.ts`
+- 영어: `src/content/en.ts`
+- 이메일, 링크, 이력서 PDF: `src/content/index.ts`
+- 색과 간격: `src/app/globals.css`
 
-## Contact
-
-⮕ [LinkedIn](https://www.linkedin.com/in/fatiharapoglu/)
-
-⮕ [Portfolio](https://fatiharapoglu.com.tr)
-
-## License
-
-Distributed under the [MIT](https://choosealicense.com/licenses/mit/) License.
+`ko.ts`와 `en.ts`는 같은 구조를 씁니다. 한쪽에 항목을 추가하면 다른 쪽에도 추가하세요.

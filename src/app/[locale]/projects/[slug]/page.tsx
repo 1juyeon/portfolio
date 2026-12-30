@@ -1,72 +1,120 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Contact, Header } from "@/components/Chrome";
+import { Figure } from "@/components/Figures";
+import { getContent, locales, pathFor } from "@/content";
+import type { Locale } from "@/content/types";
 
-import { projectDetails, projectSlugs } from "../../../data/projectDetails";
+type Props = { params: { locale: Locale; slug: string } };
 
-export function generateStaticParams() {
-    const locales = ["ko", "en"];
-    const params: { locale: string; slug: string }[] = [];
-    for (const locale of locales) {
-        for (const slug of projectSlugs) {
-            params.push({ locale, slug });
-        }
-    }
-    return params;
+export const dynamicParams = false;
+export const generateStaticParams = () => locales.flatMap((locale) => getContent(locale).details.map(({ slug }) => ({ locale, slug })));
+
+export function generateMetadata({ params: { locale, slug } }: Props): Metadata {
+    const c = getContent(locale);
+    const p = c.details.find((item) => item.slug === slug);
+    if (!p) return {};
+    const path = `/projects/${slug}`;
+    const title = `${p.title} | ${locale === "ko" ? "원주연" : "Juyeon Won"}`;
+    return {
+        title,
+        description: p.summary,
+        alternates: { canonical: pathFor(locale, path), languages: { ko: path, en: `/en${path}` } },
+        openGraph: { title, description: p.summary, url: pathFor(locale, path), type: "article", images: ["/og.png"] },
+        twitter: { card: "summary_large_image" },
+    };
 }
 
-export default function ProjectDetailPage({ params: { locale, slug } }: { params: { locale: string; slug: string } }) {
-    const entry = projectDetails[slug];
-    if (!entry) notFound();
-
-    const d = entry[locale === "en" ? "en" : "ko"];
-    const backLabel = locale === "en" ? "← Back to projects" : "← 프로젝트로 돌아가기";
+export default function ProjectPage({ params: { locale, slug } }: Props) {
+    const c = getContent(locale);
+    const index = c.details.findIndex((item) => item.slug === slug);
+    if (index < 0) notFound();
+    const p = c.details[index];
+    const next = c.details[(index + 1) % c.details.length];
 
     return (
-        <main className="mx-8 my-16 flex flex-col gap-8 md:mx-auto md:w-10/12 md:gap-10 lg:w-9/12 xl:w-2/3 2xl:w-1/2">
-            <Link href={`/${locale}#projects`} className="font-roboto-mono text-sm text-amber-100 transition-colors duration-300 hover:text-amber-200">
-                {backLabel}
-            </Link>
+        <>
+            <Header locale={locale} path={`/projects/${slug}`} />
+            <main id="main" className="wrap detail">
+                <Link className="back" href={`${pathFor(locale)}#projects`}>
+                    {c.ui.back}
+                </Link>
+                <h1>{p.title}</h1>
+                <p className="lede">{p.summary}</p>
+                <dl className="rows meta">
+                    {p.period && (
+                        <div>
+                            <dt>{c.ui.period}</dt>
+                            <dd>{p.period}</dd>
+                        </div>
+                    )}
+                    <div>
+                        <dt>{c.ui.role}</dt>
+                        <dd>{p.role}</dd>
+                    </div>
+                    <div>
+                        <dt>{c.ui.stack}</dt>
+                        <dd>{p.stack.join(", ")}</dd>
+                    </div>
+                </dl>
 
-            <div className="flex flex-col gap-2">
-                <h1 className="text-3xl font-bold text-slate-200 md:text-4xl">{d.title}</h1>
-                <p className="font-roboto-mono text-sm text-amber-100">{d.subtitle}</p>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-slate-800/80 shadow-xl">
-                <Image src={d.image} alt={d.title} width={1200} height={800} className="w-full brightness-90" />
-            </div>
-
-            <p className="text-base leading-relaxed text-slate-300">{d.overview}</p>
-
-            {d.sections.map((section) => (
-                <section key={section.heading} className="flex flex-col gap-3">
-                    <h2 className="text-lg font-semibold text-slate-200 md:text-xl">{section.heading}</h2>
-                    <ul className="flex flex-col gap-2">
-                        {section.items.map((item, idx) => (
-                            <li key={idx} className="flex gap-3 text-sm leading-relaxed text-slate-300 md:text-base">
-                                <span className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-amber-200 to-sky-300" />
-                                <span>{item}</span>
-                            </li>
+                <div className={p.sections.length > 2 ? "detail-body has-toc" : "detail-body"}>
+                    {p.sections.length > 2 && (
+                        <nav className="toc" aria-label={c.ui.contents}>
+                            <p>{c.ui.contents}</p>
+                            <ol>
+                                {p.sections.map((s) => (
+                                    <li key={s.id}>
+                                        <a href={`#${s.id}`}>{s.title}</a>
+                                    </li>
+                                ))}
+                            </ol>
+                        </nav>
+                    )}
+                    <div>
+                        {p.sections.map((s) => (
+                            <section key={s.id} id={s.id} className="case">
+                                <h2>{s.title}</h2>
+                                {s.lead && <p className="case-lead">{s.lead}</p>}
+                                {s.figure && <Figure name={s.figure} figures={c.figures} />}
+                                <dl className="rows">
+                                    {s.rows.map((row) => (
+                                        <div key={row.label}>
+                                            <dt>{row.label}</dt>
+                                            <dd>
+                                                {row.text}
+                                                {row.items && (
+                                                    <ul className="bullets">
+                                                        {row.items.map((item) => (
+                                                            <li key={item}>{item}</li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                                {s.links && (
+                                    <ul className="case-links">
+                                        {s.links.map((link) => (
+                                            <li key={link.href}>
+                                                <a href={link.href}>{link.label}</a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </section>
                         ))}
-                    </ul>
-                </section>
-            ))}
-
-            <div className="flex flex-col gap-3">
-                <h2 className="text-lg font-semibold text-slate-200 md:text-xl">{locale === "en" ? "Tech" : "사용 기술"}</h2>
-                <div className="flex flex-wrap gap-2">
-                    {d.tech.map((tech) => (
-                        <span key={tech} className="font-roboto-mono inline-flex items-center rounded-full border border-slate-800/70 bg-slate-900/45 px-3 py-1 text-xs text-amber-100 shadow-inner shadow-black/20">
-                            {tech}
-                        </span>
-                    ))}
+                    </div>
                 </div>
-            </div>
 
-            <Link href={`/${locale}#projects`} className="font-roboto-mono mt-4 text-sm text-amber-100 transition-colors duration-300 hover:text-amber-200">
-                {backLabel}
-            </Link>
-        </main>
+                <p className="next">
+                    <span>{c.ui.next}</span>
+                    <Link href={pathFor(locale, `/projects/${next.slug}`)}>{next.title}</Link>
+                </p>
+            </main>
+            <Contact locale={locale} />
+        </>
     );
 }

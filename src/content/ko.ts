@@ -1,0 +1,544 @@
+import type { Content } from "./types";
+
+const BLOG = "https://1juyeon.github.io";
+
+export const ko: Content = {
+    meta: {
+        title: "원주연 | Java 백엔드 · 보안 솔루션 개발자",
+        description:
+            "CCTV 카메라, 서버, 네트워크 장비의 비밀번호를 자동으로 바꾸는 보안 제품을 맡고 있는 백엔드 개발자 원주연의 포트폴리오입니다. Java·Spring 전환, C++ 연동, 장애 분석 사례를 담았습니다.",
+    },
+    ui: {
+        skip: "본문으로 건너뛰기",
+        otherLocale: "English",
+        resume: "이력서 PDF",
+        back: "전체 프로젝트",
+        next: "다음 프로젝트",
+        role: "맡은 일",
+        period: "기간",
+        stack: "사용 기술",
+        contents: "이 페이지의 내용",
+        result: "결과",
+        allPosts: "블로그 전체 보기",
+        email: "이메일",
+        blog: "블로그",
+    },
+    nav: [
+        { id: "cases", label: "대표 사례" },
+        { id: "projects", label: "프로젝트" },
+        { id: "career", label: "경력" },
+        { id: "writing", label: "글" },
+        { id: "contact", label: "연락처" },
+    ],
+    hero: {
+        name: "원주연 · 보안 솔루션 개발",
+        title: "장비의 실제 상태까지 확인하는 Java 백엔드 개발자",
+        lede: "CCTV 카메라, 서버, 네트워크 장비의 비밀번호를 자동으로 바꾸는 보안 제품 PrivKeeper를 2023년부터 맡고 있습니다. Java 웹 서버와 C++ 통신 모듈을 함께 개발하고, 현장 장애까지 직접 분석합니다.",
+        primary: "대표 사례 보기",
+        record: {
+            title: "실제로 겪은 카메라의 비밀번호 변경 기록",
+            rows: [
+                { label: "변경 요청에 대한 응답", value: "오류", tone: "bad" },
+                { label: "제품의 처음 판정", value: "변경 실패", tone: "bad" },
+                { label: "새 비밀번호로 로그인", value: "성공", tone: "good" },
+                { label: "고친 뒤의 판정", value: "변경됨", tone: "good" },
+            ],
+            link: "어떻게 고쳤는지 보기",
+        },
+        facts: [
+            { value: "Java 8 → 25", label: "Spring 3 → 7까지 함께 전환" },
+            { value: "장비 4종", label: "카메라, Linux, Windows, 스위치" },
+            { value: "로그 612건", label: "진단 도구의 판정을 원본과 대조" },
+            { value: "제출 문서 4종", label: "국가 보안기능 확인서 신청용" },
+        ],
+    },
+    cases: {
+        title: "대표 사례",
+        items: [
+            {
+                id: "state",
+                title: "실패라고 기록됐지만 비밀번호는 바뀐 카메라",
+                text: "카메라가 형식에 맞지 않는 응답을 보내면 제품은 실패로 처리했습니다. 실제로는 비밀번호가 바뀌어, 다음 접속부터 제품에 저장된 값과 어긋났습니다.",
+                result: "새 비밀번호로 다시 로그인한 결과를 기준으로 성공, 실패, 상태 불명을 나눴습니다.",
+            },
+            {
+                id: "platform",
+                title: "Java 8과 Spring 3을 Java 25와 Spring 7로",
+                text: "2012년에 나온 Spring 3.1과 지원이 끝난 Log4j 1.x 위에서 돌던 제품입니다. 한 번에 바꾸면 원인을 찾기 어려워 다섯 단계로 나눴습니다.",
+                result: "DB 원본을 보존해 되돌릴 길을 남기고, 단계마다 동작을 확인했습니다.",
+            },
+            {
+                id: "db",
+                title: "서버를 끄지 않고 DB 비밀번호 바꾸기",
+                text: "비밀번호를 바꾼 뒤 Tomcat을 재시작하는 방식이었는데, 전환 후 종료가 느려져 재시작이 실패했습니다.",
+                result: "커넥션 풀만 새로 만들어, 처리 중인 요청은 끝까지 마치게 했습니다.",
+            },
+            {
+                id: "switch",
+                title: "코드 대신 템플릿으로 스위치 추가하기",
+                text: "스위치는 제조사마다 콘솔 명령이 달라 새 제조사가 들어올 때마다 Java 클래스를 추가해야 했습니다.",
+                result: "명령 순서를 JSON으로 옮긴 뒤, Cisco 모델을 템플릿만으로 추가했습니다.",
+            },
+        ],
+    },
+    projects: {
+        title: "프로젝트",
+        otherTitle: "그 밖의 프로젝트",
+        note: "회사 제품과 사내 도구는 소스를 공개할 수 없어, 구조와 판단 근거를 글로 정리했습니다.",
+    },
+    career: {
+        title: "경력과 학력",
+        company: "코어트러스트",
+        role: "백엔드 · 보안 솔루션 개발",
+        period: "2023.05 ~ 현재",
+        items: [
+            "PrivKeeper의 개발, 유지보수, 고객 기술지원을 주 담당자로 맡고 있습니다.",
+            "국가 보안 요구사항에 맞춰 보안 기능을 구현하고, 보안기능 확인서 제출 문서 4종을 작성했습니다.",
+            "고객사, 장비 제조사, 협력사에 현상과 재현 조건, 로그를 정리해 전달하고 원인을 함께 좁혔습니다.",
+            "입사 초기에는 영상 비식별화 제품(C#)의 GS 인증에 대응했습니다.",
+            "영상 언어 모델(VLM)을 쓰는 정부 R&D 과제에서 LLM 파트에 참여하고 있습니다.",
+        ],
+        educationTitle: "학력, 교육, 자격",
+        education: [
+            {
+                period: "2022.07 ~ 2023.02",
+                title: "C++ 기반 영상 처리 개발 전문가 양성과정, 한국소프트웨어산업협회",
+                note: "치과 X-ray 영상 뷰어를 개발해 최종 발표회에서 최우수상을 받았습니다.",
+            },
+            { period: "2018.03 ~ 2022.02", title: "건양대학교 의공학부 학사" },
+            { period: "2021.12", title: "의공기사" },
+            { period: "2021.08", title: "CSWP (SOLIDWORKS 공인 전문가)" },
+        ],
+    },
+    skills: {
+        title: "기술과 사용한 곳",
+        rows: [
+            { name: "Java, Spring, Spring Security", where: "PrivKeeper 웹 서버, 인증과 세션, 예약 작업" },
+            { name: "PostgreSQL, MyBatis, DBCP2", where: "14에서 18로 이전, 커넥션 풀 교체, 변경 이력 관리" },
+            { name: "C++, JNI", where: "카메라와 Windows 서버 통신 모듈, 암호화와 무결성 검사" },
+            { name: "OpenSSL, libcurl, gSOAP", where: "Windows용 직접 빌드, 버전 교체, TLS와 Digest 인증 문제 분석" },
+            { name: "ONVIF, SUNAPI, SSH", where: "카메라, Linux 서버, 네트워크 스위치 연동" },
+            { name: "Go, C#, Qt", where: "현장 진단 도구 3종" },
+            { name: "Python, ChromaDB, FAISS", where: "문의 분류 도구와 안전 가이드 검색 프로토타입" },
+        ],
+    },
+    writing: {
+        title: "글",
+        items: [
+            {
+                title: "SOAP 응답은 실패했지만 카메라 비밀번호는 바뀐 문제",
+                note: "응답과 실제 상태를 나눠 판정한 과정",
+                href: `${BLOG}/error/error-onvif-password-changed-soap-result-mismatch/`,
+            },
+            {
+                title: "오래된 라이브러리 업그레이드를 단계별로 나눠 진행한 기록",
+                note: "무엇을 먼저 바꾸고 무엇을 확인했는지",
+                href: `${BLOG}/note/note-library-upgrade-staging/`,
+            },
+            {
+                title: "간헐적인 외부 SDK 로그인 실패에서 가설을 배제한 과정",
+                note: "성공과 실패가 번갈아 나올 때 원인 좁히기",
+                href: `${BLOG}/error/error-intermittent-external-sdk-login/`,
+            },
+            {
+                title: "1분 주기 스케줄이 겹쳐 실행되는지 코드로 확인한 기록",
+                note: "예약 작업의 동시 실행 확인",
+                href: `${BLOG}/note/note-schedule-concurrency/`,
+            },
+            {
+                title: "SSPI를 끈 Windows용 libcurl을 직접 빌드한 기록",
+                note: "네이티브 의존성과 빌드 옵션",
+                href: `${BLOG}/note/note-curl-openssl-%EC%A7%81%EC%A0%91-%EB%B9%8C%EB%93%9C-%EC%A0%95%EB%A6%AC/`,
+            },
+        ],
+    },
+    contact: {
+        title: "연락처",
+        text: "채용이나 협업 이야기는 이메일로 보내주세요.",
+    },
+    figures: {
+        architecture: {
+            caption: "PrivKeeper의 구성. 장비 종류에 따라 C++ 모듈을 거치거나 Java에서 SSH로 직접 접속합니다.",
+            browser: "관리자 브라우저",
+            server: "Java 웹 서버 (Spring, Tomcat)",
+            serverParts: ["인증, 세션, 접근 제어", "예약 변경 작업", "변경 이력, 감사 기록"],
+            db: "PostgreSQL",
+            native: "C++ 통신 모듈",
+            nativeParts: ["libcurl, gSOAP, OpenSSL", "암호화, 무결성 검사"],
+            viaNative: "JNI",
+            viaSsh: "SSH",
+            nativeTargets: ["카메라 (ONVIF, SUNAPI)", "영상 관리 서버 (SDK)", "Windows 서버"],
+            sshTargets: ["Linux 서버", "네트워크 스위치 (JSON 템플릿)"],
+        },
+        stateDecision: {
+            caption: "변경 요청 뒤에 다시 로그인해 본 결과로 최종 판정을 정합니다.",
+            head: ["다시 로그인한 결과", "최종 처리"],
+            rows: [
+                ["새 비밀번호로 성공", "변경 성공. 새 값을 저장"],
+                ["기존 비밀번호로 성공", "변경 실패. 기존 값을 유지"],
+                ["둘 다 확인 못 함", "상태 불명. 두 값을 모두 보관하고 다시 확인"],
+            ],
+        },
+        versions: {
+            caption: "교체한 구성요소 (주 버전 기준)",
+            head: ["구성요소", "이전", "이후"],
+            rows: [
+                ["Java", "8", "25"],
+                ["Tomcat", "8.5", "11"],
+                ["Spring / Security", "3.1", "7"],
+                ["Log4j", "1.2", "2"],
+                ["PostgreSQL", "14", "18"],
+                ["OpenSSL", "1.1.1", "3.5"],
+                ["libcurl", "7.55", "8"],
+            ],
+        },
+        ragFlow: {
+            caption: "문서를 읽어 권고와 보고서를 만드는 순서",
+            steps: ["PDF, DOCX, MD 읽기", "절차 단위로 나누기", "사건, 시설, 단계 표시", "조건으로 거른 뒤 검색", "행동 권고 생성", "보고서 6종 생성"],
+        },
+    },
+    details: [
+        {
+            slug: "privkeeperp",
+            title: "PrivKeeper",
+            kind: "장비 비밀번호 관리 보안 제품",
+            period: "2023.05 ~ 현재",
+            role: "주 담당 개발자. 웹 서버와 C++ 모듈 개발, 보안 요구사항 대응, 고객 장애 분석",
+            summary: "CCTV 카메라, 서버, 네트워크 장비의 관리자 비밀번호를 정책에 따라 자동으로 바꾸고 보관하는 제품입니다.",
+            stack: ["Java", "Spring", "Spring Security", "PostgreSQL", "C++", "JNI", "ONVIF", "OpenSSL"],
+            sections: [
+                {
+                    id: "structure",
+                    title: "제품 구조",
+                    figure: "architecture",
+                    rows: [
+                        {
+                            label: "내가 맡은 범위",
+                            items: [
+                                "관리 대상을 카메라에서 Linux 서버, Windows 서버, 네트워크 스위치로 넓혔습니다.",
+                                "Java 웹 서버와 C++ 통신 모듈을 모두 수정하고, 두 영역에 걸친 장애를 추적합니다.",
+                                "설치 환경, 배포 순서, 장애 점검 절차를 문서로 남깁니다.",
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "state",
+                    title: "실패라고 기록됐지만 비밀번호는 바뀐 카메라",
+                    figure: "stateDecision",
+                    rows: [
+                        {
+                            label: "문제",
+                            text: "변경 요청은 실패로 기록됐는데, 이어진 확인에서는 새 비밀번호가 맞다고 나왔습니다. 제품에는 옛 비밀번호가 남아 다음 접속부터 카메라와 어긋났습니다.",
+                        },
+                        {
+                            label: "원인",
+                            text: "카메라는 HTTP 200을 보냈지만 SOAP 본문에 있어야 할 응답 태그가 비어 있었습니다. gSOAP은 이를 오류로 돌려줬고, 제품은 그 값만 보고 실패로 확정했습니다. 오류 번호의 뜻도 사용 중인 라이브러리의 헤더에서 다시 확인해 바로잡았습니다.",
+                        },
+                        {
+                            label: "수정",
+                            text: "응답을 읽었는지와 비밀번호가 바뀌었는지를 따로 판단하게 했습니다. 둘 다 확인하지 못한 경우에는 두 비밀번호를 모두 보관합니다. 어느 한쪽만 남기면 장비에 접속할 방법을 잃을 수 있기 때문입니다.",
+                        },
+                        {
+                            label: "확인",
+                            text: "정상 응답, 비정상 응답이지만 변경됨, 정책 위반으로 거부됨, 통신 문제로 확인 불가의 경우를 나눠 확인했습니다. 관리자 계정과 일반 계정에 같은 규칙을 적용했습니다.",
+                        },
+                        { label: "결과", text: "응답이 비정상이어도 실제로 바뀐 카메라는 성공으로 처리됩니다. 제품에 저장된 비밀번호가 카메라와 어긋나는 일을 막고, 확인하지 못한 장비는 다시 확인할 대상으로 남깁니다." },
+                    ],
+                    links: [{ label: "블로그에서 응답 전문과 판정 코드 보기", href: `${BLOG}/error/error-onvif-password-changed-soap-result-mismatch/` }],
+                },
+                {
+                    id: "platform",
+                    title: "Java 8과 Spring 3을 Java 25와 Spring 7로",
+                    figure: "versions",
+                    rows: [
+                        {
+                            label: "문제",
+                            text: "지원이 끝난 라이브러리가 보안 요구사항 대응과 장기 유지보수를 막고 있었습니다.",
+                        },
+                        {
+                            label: "판단",
+                            text: "장기 지원 버전을 우선했습니다. 앞선 교체를 마친 뒤 남은 작업은 로그, DB 드라이버, C++ 통신 모듈, DB, Java와 Spring 순서로 나눠, 문제가 생기면 어느 단계 때문인지 바로 알 수 있게 했습니다.",
+                        },
+                        {
+                            label: "한 일",
+                            items: [
+                                "PostgreSQL은 원본을 그대로 둔 채 새 버전으로 옮기고 포트를 바꿔 전환했습니다. 문제가 생기면 원본으로 돌아갈 수 있습니다.",
+                                "javax를 jakarta로 옮기고, 세션에 인증 정보가 자동 저장되지 않게 바뀐 점과 URL 확장자 매핑이 사라진 점을 고쳤습니다.",
+                                "OpenSSL 3에서 일부 카메라의 연결 종료가 오류로 처리되던 문제는 카메라 통신에만 예외를 허용했습니다.",
+                                "구형 장비에 필요한 SSH 알고리즘은 우선순위의 맨 뒤에만 남겼습니다.",
+                            ],
+                        },
+                        {
+                            label: "확인",
+                            text: "개발 장비에서 로그인과 권한, 장비 등록, 개별 변경과 예약 변경, DB 백업, 카메라와 Windows 서버 연동을 확인했습니다. 기존에 암호화한 데이터가 새 라이브러리에서 풀리는지도 확인했습니다. 카메라가 없을 때는 공개 테스트 서버와 패킷 캡처로 TLS와 Digest 인증을 먼저 검증했습니다.",
+                        },
+                        { label: "결과", text: "실행 환경, DB, 통신 라이브러리를 지원이 이어지는 버전으로 옮겼습니다. 되돌리는 방법과 배포 순서도 문서로 남겼습니다." },
+                        {
+                            label: "한계",
+                            text: "공개 서버로 한 검증은 통신 호환성까지만 보장합니다. 보안키 로그인은 컴파일만 확인했습니다.",
+                        },
+                    ],
+                    links: [
+                        { label: "업그레이드 단계를 나눈 기록", href: `${BLOG}/note/note-library-upgrade-staging/` },
+                        { label: "Jakarta 전환에서 확인한 범위", href: `${BLOG}/note/note-javax-jakarta-upgrade-decision/` },
+                    ],
+                },
+                {
+                    id: "db",
+                    title: "서버를 끄지 않고 DB 비밀번호 바꾸기",
+                    rows: [
+                        {
+                            label: "문제",
+                            text: "관리자 화면에서 DB 접속 비밀번호를 바꾸면 Tomcat을 재시작해야 했습니다. 플랫폼 전환 후 종료 시간이 길어지면서 재시작이 실패했습니다.",
+                        },
+                        {
+                            label: "수정",
+                            items: [
+                                "DB 계정 변경, 새 비밀번호로 접속 확인, 설정 파일 기록의 순서로 처리하고, 중간에 실패하면 역순으로 되돌립니다.",
+                                "커넥션 풀 객체는 그대로 두고 안쪽 연결만 새로 만듭니다. 이미 쓰고 있는 연결은 끊지 않습니다.",
+                                "풀 교체가 실패하면 기존 재시작 방식으로 넘어갑니다. 이때는 DB와 파일이 이미 새 값이라 되돌리지 않고 반영을 끝냅니다.",
+                            ],
+                        },
+                        { label: "결과", text: "서버를 끄지 않고 새 비밀번호를 적용합니다. 풀 교체에 실패해도 재시작 방식으로 이어져 변경이 중간에 멈추지 않습니다." },
+                        {
+                            label: "조건",
+                            text: "설정 파일이 바뀔 때 웹앱이 자동으로 다시 로드되면 효과가 없습니다. 필요한 서버 설정을 문서에 남겼습니다.",
+                        },
+                        {
+                            label: "함께 고친 동시성 문제",
+                            items: [
+                                "여러 장비를 동시에 확인할 때 결과를 정적 필드에 저장해 서로 덮어쓰던 문제",
+                                "동시에 요청하면 작업 번호가 중복 발급되던 문제",
+                                "예약 작업이 쓰는 영상 관리 서버 연결을 다른 기능이 먼저 끊던 문제",
+                                "변경 도중 서버가 꺼지면 새 비밀번호를 알 수 없던 문제. 변경 전에 진행 중 이력을 먼저 남기게 했습니다.",
+                            ],
+                        },
+                    ],
+                    links: [{ label: "운영 설정 변경을 DB와 백업까지 맞춘 기록", href: `${BLOG}/note/note-db-password-change-consistency/` }],
+                },
+                {
+                    id: "switch",
+                    title: "코드 대신 템플릿으로 스위치 추가하기",
+                    rows: [
+                        {
+                            label: "문제",
+                            text: "스위치는 제조사와 모델마다 콘솔 명령과 화면 출력이 다릅니다. 처음에는 제조사별 Java 클래스로 만들어 장비가 늘 때마다 코드를 고치고 배포해야 했습니다.",
+                        },
+                        {
+                            label: "수정",
+                            text: "접속, 비밀번호 입력, 저장에 필요한 명령과 기대하는 출력을 JSON 템플릿으로 분리했습니다. 템플릿 작성 방법도 문서로 남겼습니다.",
+                        },
+                        { label: "결과", text: "이후 Cisco 모델은 콘솔 출력을 확인해 템플릿만 추가하는 방식으로 지원했습니다." },
+                    ],
+                    links: [{ label: "SSH 장비 제어를 JSON 템플릿으로 확장한 기록", href: `${BLOG}/note/note-network-device-json-template/` }],
+                },
+                {
+                    id: "security",
+                    title: "국가 보안 요구사항 대응",
+                    lead: "공공 납품에 필요한 보안적합성 검증과 보안기능 확인서 신청에서 제품 쪽 구현과 문서를 맡았습니다.",
+                    rows: [
+                        {
+                            label: "구현",
+                            items: [
+                                "파일 변조를 찾는 무결성 검사, 자체 시험, 업데이트 검증 기능",
+                                "장비 비밀번호를 암호화하는 키와 그 키를 보호하는 키를 분리한 구조",
+                                "로그인할 때 세션 ID 교체, 로그아웃한 세션의 재사용 차단, 연속 실패 시 계정 잠금",
+                                "세션이 서버에 기록된 로그인 상태와 맞는지 확인하는 검증. IP가 같아도 세션 값만 복사해서는 통과하지 못합니다.",
+                            ],
+                        },
+                        {
+                            label: "문서",
+                            text: "보안기능 구현명세서, 자체 시험 결과서, 제품 설명서, 취약점 개선 내역서를 실제 코드와 맞춰 작성했습니다.",
+                        },
+                    ],
+                    links: [{ label: "키를 나눈 구조와 실패 상태를 정리한 기록", href: `${BLOG}/note/note-kek-dek-runtime-master-password/` }],
+                },
+            ],
+        },
+        {
+            slug: "camera-diagnostic",
+            title: "카메라 비밀번호 변경 진단 도구",
+            kind: "사내 기술지원 도구",
+            period: "2026.09 ~ 2026.11",
+            role: "설계와 개발 전체",
+            summary: "비밀번호 변경이 실제로 반영됐는지, 안 됐다면 어느 단계에서 막혔는지 찾아주는 Windows 프로그램입니다.",
+            stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
+            sections: [
+                {
+                    id: "design",
+                    title: "설계",
+                    rows: [
+                        {
+                            label: "만든 이유",
+                            text: "특정 카메라만 비밀번호가 안 바뀐다는 문의가 오면 매번 로그를 열어 원인을 찾아야 했습니다.",
+                        },
+                        {
+                            label: "성공 기준",
+                            text: "요청에 정상 응답이 왔는지가 아니라, 새 비밀번호로 다시 로그인되는지로 정했습니다. 단계는 차례로 실행하고 처음 실패한 단계를 원인으로 보고합니다.",
+                        },
+                        {
+                            label: "구조",
+                            text: "판정 엔진과 화면을 나눠 화면 없이도 판정을 시험할 수 있습니다. 새 통신 방식은 엔진을 고치지 않고 어댑터만 추가합니다.",
+                        },
+                    ],
+                },
+                {
+                    id: "verify",
+                    title: "검증",
+                    rows: [
+                        {
+                            label: "장비 없이 시험",
+                            text: "가짜 카메라 서버를 만들어 판정이 바뀌지 않았는지 반복해서 확인합니다.",
+                        },
+                        {
+                            label: "실제 로그 대조",
+                            text: "제품 로그 612건을 도구로 해석한 결론을 원본과 대조해, 제품 판정과 어긋나는 건을 22건에서 1건으로 줄였습니다. 남은 1건도 원인을 확인했습니다.",
+                        },
+                        {
+                            label: "한계",
+                            text: "612건은 도구를 검증하는 데 쓴 로그 수이며, 해결한 장애의 수가 아닙니다.",
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            slug: "onviprobe",
+            title: "OnviProbe",
+            kind: "ONVIF 카메라 사전 점검 도구",
+            role: "기획, 설계, 개발 전체",
+            summary: "PrivKeeper로 비밀번호를 바꿀 수 있는 카메라인지, 비밀번호를 바꾸지 않고 미리 알아보는 도구입니다.",
+            stack: ["Go", "ONVIF", "SOAP", "WS-Security"],
+            sections: [
+                {
+                    id: "how",
+                    title: "판정 방법",
+                    rows: [
+                        {
+                            label: "만든 이유",
+                            text: "제조사와 펌웨어마다 ONVIF 구현이 달라, 현장에서 실패한 뒤에야 원인을 찾는 일이 반복됐습니다.",
+                        },
+                        {
+                            label: "두 가지 판정",
+                            text: "제품의 처리 과정을 재현한 판정과 ONVIF 표준에 따른 판정을 나란히 보여줍니다. 두 결과가 다르면 제품의 예외 처리 때문에 갈린 카메라입니다.",
+                        },
+                        {
+                            label: "점검 순서",
+                            items: [
+                                "네트워크에서 ONVIF 장비를 찾거나 IP 대역을 훑습니다.",
+                                "Digest 인증이 거부되면 PasswordText로 다시 시도합니다.",
+                                "사용자 조회 후, 현재 비밀번호를 그대로 다시 설정하는 요청을 보내 응답을 봅니다.",
+                                "무응답, 인증 실패, 기능 없음, 정책 위반, 장비 잠금 등 원인별 코드로 나눕니다.",
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "limits",
+                    title: "한계",
+                    rows: [
+                        {
+                            label: "틀릴 수 있는 경우",
+                            text: "같은 비밀번호로 다시 설정하는 요청을 거부하는 펌웨어가 있습니다. 이런 카메라는 실제로 변경이 가능해도 불가로 나올 수 있습니다.",
+                        },
+                        { label: "다루지 않는 범위", text: "제조사 전용 방식인 SUNAPI는 점검하지 않습니다." },
+                    ],
+                    links: [{ label: "이 도구를 만든 기록", href: `${BLOG}/note/note-onvif-camera-compatibility-probe/` }],
+                },
+            ],
+        },
+        {
+            slug: "utilapp",
+            title: "utilApp",
+            kind: "방송 암호화 점검 도구, 사내 사용 중",
+            role: "기획과 개발 전체",
+            summary: "방송 신호가 제대로 암호화됐는지, 시청 권한 정보가 들어오는지 현장에서 확인하는 프로그램입니다.",
+            stack: ["Qt", "C++", "MPEG-TS"],
+            sections: [
+                {
+                    id: "what",
+                    title: "하는 일",
+                    rows: [
+                        {
+                            label: "만든 이유",
+                            text: "회사의 방송 수신제한 제품을 점검할 때, 암호화 상태와 권한 정보 수신을 바로 확인할 수단이 없었습니다.",
+                        },
+                        {
+                            label: "기능",
+                            items: [
+                                "IP를 입력하면 실시간 방송 신호(TS)를 분석하고, 저장한 파일도 분석합니다.",
+                                "신호가 암호화됐는지 확인합니다.",
+                                "시청 권한 정보(EMM)가 들어오는지와 그 값을 실시간으로 보여줍니다.",
+                            ],
+                        },
+                        { label: "결과", text: "사용 방법을 문서로 정리했고, 현재 사내에서 쓰고 있습니다." },
+                    ],
+                    links: [{ label: "이 도구를 만든 기록", href: `${BLOG}/note/note-qt-mpeg-ts-scrambling-analyzer/` }],
+                },
+            ],
+        },
+        {
+            slug: "aiauto",
+            title: "고객 문의 분류 도구",
+            kind: "사내 AI 역량강화 과제",
+            period: "2025.04 ~ 2025.09",
+            role: "설계와 개발 대부분",
+            summary: "PrivKeeper 고객 문의의 유형을 나누고, 비슷한 과거 사례를 찾아 답변 초안을 만드는 도구입니다.",
+            stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
+            sections: [
+                {
+                    id: "build",
+                    title: "구현",
+                    rows: [
+                        {
+                            label: "흐름",
+                            text: "문의가 들어오면 유형을 분류하고, 비슷한 사례를 검색한 뒤, 대응 방법과 이메일 초안을 만듭니다. 사용할 AI 모델은 화면에서 고를 수 있습니다.",
+                        },
+                        {
+                            label: "검색 방식을 바꾼 이유",
+                            text: "처음 쓴 ChromaDB는 로컬에서는 동작했지만 배포 환경의 패키지 제약 때문에 안정적으로 실행되지 않았습니다. 데이터가 작아 파일 하나로 관리할 수 있는 FAISS로 바꿨습니다.",
+                        },
+                        { label: "실패 처리", text: "분류에 실패하거나 검색 파일이 없을 때도 앱이 멈추지 않도록 대체 경로를 두었습니다." },
+                    ],
+                    links: [{ label: "벡터 검색 방식을 바꾼 기록", href: `${BLOG}/note/note-streamlit-vector-search-faiss/` }],
+                },
+            ],
+        },
+        {
+            slug: "cctv",
+            title: "안전 가이드 검색과 보고서 생성",
+            kind: "RAG 프로토타입",
+            role: "검색과 생성 과정 설계, 개발",
+            summary: "낙상이나 화재 같은 상황을 입력하면 안전 가이드에서 관련 절차를 찾아 행동 권고와 보고서를 만드는 프로그램입니다.",
+            stack: ["Python", "ChromaDB", "sentence-transformers", "Ollama"],
+            sections: [
+                {
+                    id: "design",
+                    title: "설계",
+                    figure: "ragFlow",
+                    rows: [
+                        {
+                            label: "문서 나누기",
+                            text: "글자 수로만 자르면 신고, 응급조치, 기록으로 이어지는 절차가 끊깁니다. 제목과 문장 경계를 우선하고 번호가 붙은 절차는 되도록 한 덩어리로 남겼습니다.",
+                        },
+                        {
+                            label: "검색",
+                            text: "사람이 쓰러졌다는 문장은 요양시설과 어린이집 문서에서 모두 비슷하게 나옵니다. 사건과 시설 종류로 먼저 거른 뒤 뜻이 가까운 내용을 찾습니다. 결과가 없으면 일부 조건만 풀어 다시 찾습니다.",
+                        },
+                        {
+                            label: "생성",
+                            text: "로컬 LLM이 응답하지 않거나 형식이 깨지면 규칙 기반 보고서로 대신합니다. 이 구조 덕분에 LLM 없이도 검색과 보고서 과정을 시험할 수 있습니다.",
+                        },
+                    ],
+                },
+                {
+                    id: "status",
+                    title: "현재 상태",
+                    rows: [{ label: "한계", text: "입력부터 보고서까지 동작하는 프로토타입입니다. 검색 정확도를 수치로 평가한 결과는 아직 없습니다. 스캔한 PDF는 별도의 문자 인식이 필요합니다." }],
+                    links: [{ label: "설계 과정을 정리한 기록", href: `${BLOG}/note/note-safety-guide-rag-report-prototype/` }],
+                },
+            ],
+        },
+    ],
+};
