@@ -34,8 +34,8 @@ export const en: Content = {
     ],
     hero: {
         name: "Juyeon Won · Security products",
-        title: "Java backend engineer who checks the device, not just the response",
-        lede: "Since 2023 I have been the primary engineer on PrivKeeper P, a security product that rotates passwords on CCTV cameras, servers and network devices. I took over a codebase started in 2019 and work on both the Java web server and the C++ communication module, and I trace field failures across the two.",
+        title: "Java backend engineer who modernizes legacy systems and solves problems in the field",
+        lede: "I develop the Java web server and C++ communication module of a security product used by public institutions and other customers. I moved the system from Java 8 and Spring 3 to Java 25 and Spring 7, and built the features needed for its security function verification. When something breaks, I go to the customer site to find the cause, and I build diagnostic tools when they are needed.",
         primary: "See case studies",
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
