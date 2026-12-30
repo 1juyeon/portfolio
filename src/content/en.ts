@@ -33,7 +33,7 @@ export const en: Content = {
     hero: {
         name: "Juyeon Won · Security products",
         title: "Java backend engineer who checks the device, not just the response",
-        lede: "Since 2023 I have been the primary engineer on PrivKeeper, a security product that rotates passwords on CCTV cameras, servers and network devices. I work on both the Java web server and the C++ communication module, and I trace field failures across the two.",
+        lede: "Since 2023 I have been the primary engineer on PrivKeeper, a security product that rotates passwords on CCTV cameras, servers and network devices. I took over a codebase started in 2019 and work on both the Java web server and the C++ communication module, and I trace field failures across the two.",
         primary: "See case studies",
         record: {
             title: "A real password change on one type of camera",
@@ -47,9 +47,9 @@ export const en: Content = {
         },
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
-            { value: "4 device types", label: "cameras, Linux, Windows, switches" },
+            { value: "2 evaluations", label: "national security reviews completed" },
             { value: "612 logs", label: "used to check the diagnostic tool" },
-            { value: "4 documents", label: "for a national security evaluation" },
+            { value: "17 in 12 days", label: "evaluator findings fixed" },
         ],
     },
     cases: {
@@ -58,8 +58,8 @@ export const en: Content = {
             {
                 id: "state",
                 title: "The change was logged as failed, but the password had changed",
-                text: "When a camera sent a malformed response, the product recorded a failure. The password had in fact changed, so the stored value no longer matched the camera.",
-                result: "The verdict now comes from logging in again, with three outcomes: changed, not changed, unknown.",
+                text: "When a camera sent a malformed response, the product recorded a failure even if the password had changed. The video management server then never received the new password.",
+                result: "If the new password logs in, the change now counts as successful and reaches the video management server.",
             },
             {
                 id: "platform",
@@ -71,13 +71,13 @@ export const en: Content = {
                 id: "db",
                 title: "Changing the database password without a restart",
                 text: "Changing the password used to restart Tomcat. After the migration, shutdown took longer and the restart began to fail.",
-                result: "Only the connection pool is rebuilt, so requests in progress can finish.",
+                result: "Only the connection pool is rebuilt, so the new password applies without a restart.",
             },
             {
                 id: "switch",
-                title: "Adding network switches with templates instead of code",
+                title: "Moving switch commands from code to templates",
                 text: "Console commands differ by vendor, so each new vendor used to need another Java class.",
-                result: "The command sequence moved to JSON, and Cisco models were then added with templates alone.",
+                result: "I built a way to define the commands in JSON and applied it to a Cisco model. It is not yet used at customer sites.",
             },
         ],
     },
@@ -93,7 +93,7 @@ export const en: Content = {
         period: "May 2023 to present",
         items: [
             "Primary engineer for PrivKeeper: development, maintenance and customer technical support.",
-            "Built security features to national requirements and wrote the four documents submitted for the security function evaluation.",
+            "Took the main role in two national security evaluations, both completed: security features, submission documents and work with the evaluators.",
             "Worked with customers, device vendors and partners by sending clear symptoms, reproduction steps and logs, then narrowing down causes together.",
             "Supported Good Software (GS) certification for a video anonymization product in C# during my first months.",
             "Contributing to the LLM part of a government R&D project that uses vision language models.",
@@ -118,7 +118,7 @@ export const en: Content = {
             { name: "C++, JNI", where: "Camera and Windows server communication, encryption and integrity checks" },
             { name: "OpenSSL, libcurl, gSOAP", where: "Custom Windows builds, upgrades, TLS and Digest authentication problems" },
             { name: "ONVIF, SUNAPI, SSH", where: "Cameras, Linux servers and network switches" },
-            { name: "Go, C#, Qt", where: "Three diagnostic tools for field work" },
+            { name: "Go, C#, Qt", where: "Three diagnostic and inspection tools" },
             { name: "Python, ChromaDB, FAISS", where: "Inquiry classification tool and safety guide search prototype" },
         ],
     },
@@ -171,10 +171,10 @@ export const en: Content = {
             sshTargets: ["Linux servers", "Network switches (JSON templates)"],
         },
         stateDecision: {
-            caption: "The final verdict comes from logging in again after the change request.",
+            caption: "The final verdict comes from logging in again after the change request. My fix was to the first row. The other two rules were already in the product.",
             head: ["Result of logging in again", "What the product does"],
             rows: [
-                ["New password works", "Changed. Store the new value"],
+                ["New password works", "Changed. Update the video management server"],
                 ["Old password works", "Not changed. Keep the old value"],
                 ["Neither can be confirmed", "Unknown. Keep both values and check again"],
             ],
@@ -215,7 +215,8 @@ export const en: Content = {
                         {
                             label: "What I worked on",
                             items: [
-                                "Extended support from cameras to Linux servers, Windows servers and network switches.",
+                                "Took over a product in development since 2019. I am now the only developer on the web server and the C++ module. A single site manages from under 100 to about 800 devices.",
+                                "Added two network switch vendors and fixed password change failures on Linux and Windows servers.",
                                 "Changed both the Java web server and the C++ module, and traced failures that cross the two.",
                                 "Documented installation, deployment order and troubleshooting steps.",
                             ],
@@ -229,23 +230,23 @@ export const en: Content = {
                     rows: [
                         {
                             label: "Problem",
-                            text: "The change request was recorded as a failure, but the check that followed said the new password was correct. The product kept the old password, so it no longer matched the camera on the next connection.",
+                            text: "The change request was recorded as a failure, but the check that followed said the new password was correct. The product passes a new password to the video management server (VMS) only after a successful change, so the VMS kept the old one.",
                         },
                         {
                             label: "Cause",
-                            text: "The camera returned HTTP 200, but the response element was missing from the SOAP body. gSOAP reported an error and the product treated that alone as a failure. I also confirmed what the error number meant in the headers of the library version we actually used.",
+                            text: "The camera returned HTTP 200, but the response element was missing from the SOAP body. gSOAP reported an error. The product did check the password again, but still used that first error as the final result.",
                         },
                         {
                             label: "Fix",
-                            text: "Reading the response and changing the password are now judged separately. If neither password can be confirmed, both are kept, because keeping only one could mean losing access to the device.",
+                            text: "If the new password logs in, the change now counts as successful whatever the first error was. The code change was short. Finding it meant checking the error number in the library headers and following how the verdict affected the next step. I also corrected the error message to match its real meaning.",
                         },
                         {
                             label: "Checks",
                             text: "I tested a normal response, a malformed response with a successful change, a policy rejection, and a network problem that prevents confirmation. Administrator and regular accounts follow the same rule.",
                         },
-                        { label: "Result", text: "A camera that really changed is now treated as changed, even if its response is malformed. The stored password stays in step with the camera, and anything unconfirmed is kept for another check." },
+                        { label: "Result", text: "A camera that really changed is now treated as changed, even if its response is malformed. The VMS receives the new password as well." },
                     ],
-                    links: [{ label: "Full responses and decision code on the blog (Korean)", href: `${BLOG}/error/error-onvif-password-changed-soap-result-mismatch/` }],
+                    links: [{ label: "Full responses and root cause analysis on the blog (Korean)", href: `${BLOG}/error/error-onvif-password-changed-soap-result-mismatch/` }],
                 },
                 {
                     id: "platform",
@@ -263,17 +264,17 @@ export const en: Content = {
                                 "Moved PostgreSQL to the new version while keeping the original intact, then switched ports. The original remained as a way back.",
                                 "Moved from javax to jakarta, and handled two behavior changes: authentication is no longer saved to the session automatically, and URL extension mapping is gone.",
                                 "Some cameras close TLS connections in a way OpenSSL 3 treats as an error. I allowed that only for camera traffic.",
-                                "Kept old SSH algorithms only at the end of the priority list, for devices that support nothing newer.",
+                                "After the migration, SSH connections to recent Linux servers failed, so I replaced the SSH library. Old algorithms stay only at the end of the priority list, for older devices.",
                             ],
                         },
                         {
                             label: "Checks",
                             text: "On development machines I checked login and permissions, device registration, manual and scheduled changes, database backup, and real cameras and Windows servers. I also confirmed that existing encrypted data still decrypts. When no camera was available, I first verified TLS and Digest authentication with public test servers and packet captures.",
                         },
-                        { label: "Result", text: "The runtime, database and communication libraries moved to supported versions. The way back and the deployment order are documented." },
+                        { label: "Result", text: "The runtime, database and communication libraries moved to supported versions, now in use at some customer sites. The way back and the deployment order are documented." },
                         {
                             label: "Limits",
-                            text: "Tests against public servers prove only communication compatibility. Security key login was checked only at compile time.",
+                            text: "I did not test Linux servers separately during the migration, so the SSH problem surfaced a month later. Security key login was checked only at compile time, and tests against public servers prove only communication compatibility.",
                         },
                     ],
                     links: [
@@ -290,6 +291,10 @@ export const en: Content = {
                             text: "Changing the database password from the admin page required a Tomcat restart. After the platform migration, shutdown took longer and the restart failed.",
                         },
                         {
+                            label: "Approach",
+                            text: "I first made the restart wait until the server had fully stopped, then removed the need for a restart. The whole application shares one connection pool, so only the inside of the pool had to be rebuilt.",
+                        },
+                        {
                             label: "Fix",
                             items: [
                                 "The steps run in order: change the database account, confirm a connection with the new password, write the configuration file. A failure partway rolls back in reverse.",
@@ -297,7 +302,8 @@ export const en: Content = {
                                 "If the pool cannot be rebuilt, the product falls back to a restart. By then the database and file already hold the new value, so it finishes the change instead of rolling back.",
                             ],
                         },
-                        { label: "Result", text: "A new password takes effect without stopping the server. If the pool cannot be rebuilt, the restart path completes the change." },
+                        { label: "Result", text: "A new password takes effect without stopping the server." },
+                        { label: "Checks", text: "After a change, the pages kept working without a restart. I did not test it under heavy load or while scheduled jobs were running." },
                         {
                             label: "Condition",
                             text: "This has no benefit if the web app reloads itself whenever the configuration file changes, so the required server setting is documented.",
@@ -316,37 +322,42 @@ export const en: Content = {
                 },
                 {
                     id: "switch",
-                    title: "Adding network switches with templates instead of code",
+                    title: "Moving switch commands from code to templates",
                     rows: [
                         {
                             label: "Problem",
-                            text: "Console commands and output differ by switch vendor and model. Each vendor started as its own Java class, so every new device meant a code change and a release.",
+                            text: "Console commands and output differ by switch vendor and model. I added two vendors as Java classes, as the product had always done, and saw that every new device meant a code change and a release.",
                         },
                         {
                             label: "Fix",
                             text: "The commands for connecting, setting the password and saving, along with the expected output, moved into JSON templates. I also wrote a guide for creating them.",
                         },
-                        { label: "Result", text: "Cisco models were later supported by reading their console output and adding a template." },
+                        { label: "Result", text: "I applied a template to a Cisco model, and also updated the code that chooses how each model is handled." },
+                        { label: "Limits", text: "It has not been used at a customer site yet." },
                     ],
                     links: [{ label: "Extending SSH device control with JSON templates (Korean)", href: `${BLOG}/note/note-network-device-json-template/` }],
                 },
                 {
                     id: "security",
                     title: "Meeting national security requirements",
-                    lead: "I handled the product work and documents for two evaluations required for public sector sales in Korea: the security conformity review and the application for security function verification.",
+                    lead: "I took the main role in two evaluations required for public sector sales in Korea, the security conformity review and the security function verification: implementation, documents and work with the evaluators. The design direction was agreed as a team, and I did the detailed design and implementation.",
                     rows: [
                         {
                             label: "Built",
                             items: [
-                                "Integrity checks that detect modified files, self-tests and update verification.",
-                                "Separate keys: one encrypts device passwords, another protects that key.",
-                                "New session ID at login, no reuse of logged-out sessions, account lock after repeated failures.",
+                                "Integrity checks that detect modified files. I also extended a colleague's self-test feature to run every five minutes in operation.",
+                                "Separate keys: one encrypts device passwords, another protects that key. This was the hardest part, and I asked the evaluators about the expected approach before building it.",
+                                "New session ID at login, no reuse of logged-out sessions.",
                                 "A check that each session matches the login state held on the server. Copying a session value is not enough, even from the same IP address.",
                             ],
                         },
                         {
                             label: "Documents",
                             text: "Wrote the implementation specification, self-test report, product description and vulnerability fix report, and kept them consistent with the code.",
+                        },
+                        {
+                            label: "Result",
+                            text: "The conformity review was completed in April 2025, and the security function verification was issued in May 2026. I fixed all 17 evaluator findings in 12 days.",
                         },
                     ],
                     links: [{ label: "Notes on key separation and failure states (Korean)", href: `${BLOG}/note/note-kek-dek-runtime-master-password/` }],
@@ -356,7 +367,7 @@ export const en: Content = {
         {
             slug: "camera-diagnostic",
             title: "Camera password change diagnostics",
-            kind: "Internal support tool",
+            kind: "Diagnostic tool for field installers",
             period: "Sep to Nov 2026",
             role: "Design and development",
             summary: "A Windows program that shows whether a password change really took effect and, if not, which step stopped it.",
@@ -366,7 +377,7 @@ export const en: Content = {
                     id: "design",
                     title: "Design",
                     rows: [
-                        { label: "Why I built it", text: "Whenever a password would not change on a particular camera, someone had to open the logs and look for the cause." },
+                        { label: "Why I built it", text: "Whenever a password would not change on a particular camera, someone had to open the logs and look for the cause. I wanted field installers without deep product knowledge to be able to find it too." },
                         {
                             label: "Definition of success",
                             text: "A normal response does not count. Success means logging in again with the new password. Steps run in order, and the first one that fails is reported as the cause.",
@@ -384,9 +395,9 @@ export const en: Content = {
                         { label: "Without devices", text: "A fake camera server lets me check repeatedly that verdicts have not changed." },
                         {
                             label: "Against real logs",
-                            text: "I compared the tool's reading of 612 product logs with the originals and cut disagreements with the product's verdict from 22 to 1. I also traced the cause of the remaining one.",
+                            text: "I compared the tool's reading of 612 product logs with the originals and cut disagreements with the product's verdict from 22 to 1. In the remaining one, the camera had refused the change and the product had wrongly logged a success.",
                         },
-                        { label: "Limits", text: "612 is the number of logs used to check the tool, not the number of failures solved." },
+                        { label: "Limits", text: "612 is the number of logs used to check the tool, not the number of failures solved. So far only I use the tool, so its effect in the field is unconfirmed." },
                     ],
                 },
             ],
@@ -482,6 +493,7 @@ export const en: Content = {
                             text: "ChromaDB worked locally but was unreliable in the deployment environment because of package restrictions. The data was small, so I moved to FAISS, which needs only an index file.",
                         },
                         { label: "Handling failure", text: "Fallbacks keep the app running when classification fails or the index file is missing." },
+                        { label: "Status", text: "Finished as a training project. It was not adopted for real customer inquiries." },
                     ],
                     links: [{ label: "Changing the vector search (Korean)", href: `${BLOG}/note/note-streamlit-vector-search-faiss/` }],
                 },
