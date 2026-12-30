@@ -1,6 +1,6 @@
 export type Locale = "ko" | "en";
 
-export type Figure = "architecture" | "stateDecision" | "versions" | "diagnosticScreens" | "broadcastScreen" | "productScreens";
+export type Figure = "architecture" | "stateDecision" | "versions" | "dbOutage" | "diagnosticScreens" | "broadcastScreen" | "productScreens";
 
 /** 프로그램 화면 묶음 */
 export type Screens = {
@@ -97,6 +97,7 @@ export type Content = {
         };
         stateDecision: { caption: string; head: [string, string]; rows: [string, string][] };
         versions: { caption: string; head: [string, string, string]; rows: [string, string, string][] };
+        dbOutage: { caption: string; head: [string, string, string]; rows: [string, string, string][] };
         diagnosticScreens: Screens;
         broadcastScreen: Screens;
         productScreens: Screens;

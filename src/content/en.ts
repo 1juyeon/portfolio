@@ -80,11 +80,12 @@ export const en: Content = {
     },
     ai: {
         title: "Working with AI",
-        note: "I use AI for implementation and research. Design decisions and verification stay with me.",
+        note: "AI is a tool that helps me implement. Design, verification and final decisions are mine.",
         rows: [
-            { label: "Where I use it", text: "Writing and changing code, writing tests, and researching specifications and libraries, which cuts down repetitive work." },
-            { label: "What I decide", text: "I set the requirements, scope, design direction and success criteria before handing over any implementation." },
-            { label: "How I verify", text: "I check the reasoning and behavior of AI-written code before using it. I remove unsupported assumptions and confirm results with tests and in real environments." },
+            { label: "1. Design", text: "I first set the requirements, scope, overall structure and the criteria for success and failure." },
+            { label: "2. Implementation", text: "I use AI to write and change code to those criteria, write tests and research specifications." },
+            { label: "3. Review", text: "I check generated code against the requirements. I remove assumptions and verdicts without evidence, and results that cannot be known are reported as unknown." },
+            { label: "4. Verification", text: "I run tests to confirm existing behavior has not changed, then verify the results myself on real devices." },
         ],
         links: [
             { slug: "camera-diagnostic", label: "Camera password change diagnostics" },
@@ -197,6 +198,15 @@ export const en: Content = {
                 ["PostgreSQL", "14", "18"],
                 ["OpenSSL", "1.1.1", "3.5"],
                 ["libcurl", "7.55", "8"],
+            ],
+        },
+        dbOutage: {
+            caption: "The database outage before and after the change. “Before” comes from field records. “After” comes from a test environment closely matching the site, where I suspended the database.",
+            head: ["When the database hangs", "Before timeouts", "After"],
+            rows: [
+                ["Error logging", "Waited with no log", "Logged in about 10 seconds"],
+                ["Stopping Tomcat", "Never finished", "Finished within a minute"],
+                ["After recovery", "Tomcat restart needed", "Recovered without a restart"],
             ],
         },
         productScreens: {
@@ -419,6 +429,7 @@ export const en: Content = {
                 {
                     id: "incidents",
                     title: "Field incident analysis",
+                    figure: "dbOutage",
                     rows: [
                         {
                             label: "Unresponsive database",
@@ -580,7 +591,7 @@ export const en: Content = {
             title: "OnviProbe",
             kind: "ONVIF camera pre-check tool",
             role: "Planning, design and development",
-            summary: "A tool that predicts whether PrivKeeper P can change a camera's password, without changing it.",
+            summary: "A tool that checks in advance whether PrivKeeper P can change a camera's password. It sends a request that sets the current password again, so the password stays the same.",
             stack: ["Go", "ONVIF", "SOAP", "WS-Security"],
             sections: [
                 {
