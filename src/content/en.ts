@@ -99,6 +99,7 @@ export const en: Content = {
         period: "May 2023 to present",
         items: [
             "Primary engineer for PrivKeeper P: development, maintenance and customer technical support.",
+            "Visit customer sites to install and update the product and to resolve problems there. I also build the installers and keep the change history for each version.",
             "Took the main role in obtaining a national security function verification: security features, submission documents and work with the evaluators.",
             "Worked with customers, device vendors and partners by sending clear symptoms, reproduction steps and logs, then narrowing down causes together.",
             "In my first months, took over and completed Good Software (GS) certification for a video anonymization product in C#, part of a government project.",
@@ -296,7 +297,7 @@ export const en: Content = {
             title: "PrivKeeper P",
             kind: "Device password management product",
             period: "May 2023 to present",
-            role: "Primary engineer: web server, C++ module, security requirements and field failure analysis",
+            role: "Primary engineer: web server, C++ module, security function verification, on-site installation and troubleshooting",
             summary: "A product that changes and stores administrator passwords for CCTV cameras, servers and network devices according to policy.",
             stack: ["Java", "Spring", "Spring Security", "PostgreSQL", "C++", "JNI", "ONVIF", "OpenSSL"],
             sections: [
@@ -311,7 +312,8 @@ export const en: Content = {
                                 "Took over a product in development since 2019. I am the only developer on the web server and the C++ module. A single site manages from under 100 to about 800 devices.",
                                 "Added two network switch vendors and fixed password change failures on Linux and Windows servers.",
                                 "Changed both the Java web server and the C++ module, and traced failures that cross the two.",
-                                "Documented installation, deployment order and troubleshooting steps.",
+                                "Install and update the product at customer sites, and document installation, deployment order and troubleshooting steps.",
+                                "Added TLS to the video management server connection and support for cameras registered twice on it, along with IP access settings and a responsive interface.",
                             ],
                         },
                     ],
@@ -438,7 +440,7 @@ export const en: Content = {
                 },
                 {
                     id: "security",
-                    title: "Meeting national security requirements",
+                    title: "Obtaining the security function verification",
                     lead: "I took the main role in obtaining the security function verification required for public sector sales in Korea: implementation, documents and work with the evaluators. The design direction was agreed as a team, and I did the detailed design and implementation.",
                     rows: [
                         {
