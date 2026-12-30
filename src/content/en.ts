@@ -653,9 +653,9 @@ export const en: Content = {
         {
             slug: "aiauto",
             title: "Customer inquiry classifier",
-            kind: "Internal AI training project",
+            kind: "Personal project",
             period: "Apr to Sep 2025",
-            role: "Main developer in a team of four: UI, database and SMS integration. Code written with the help of AI",
+            role: "Sole developer, from planning to deployment. Code written with the help of AI",
             summary: "A tool that classifies PrivKeeper P customer inquiries, finds similar past cases and drafts a reply.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
@@ -672,7 +672,7 @@ export const en: Content = {
                             text: "ChromaDB worked locally but was unreliable in the deployment environment because of package restrictions. The data was small, so I moved to FAISS, which needs only an index file.",
                         },
                         { label: "Handling failure", text: "Fallbacks keep the app running when classification fails or the index file is missing." },
-                        { label: "Status", text: "Finished as a training project. It was not adopted for real customer inquiries." },
+                        { label: "Status", text: "Built and deployed. It was not adopted for real customer inquiries." },
                     ],
                     links: [{ label: "Changing the vector search (Korean)", href: `${BLOG}/note/note-streamlit-vector-search-faiss/` }],
                 },

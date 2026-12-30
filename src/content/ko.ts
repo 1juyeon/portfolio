@@ -671,9 +671,9 @@ export const ko: Content = {
         {
             slug: "aiauto",
             title: "고객 문의 분류 도구",
-            kind: "사내 AI 역량강화 과제",
+            kind: "개인 프로젝트",
             period: "2025.04 ~ 2025.09",
-            role: "4인 팀의 메인 개발. 화면, DB, 문자 발송 연동 구현. 코드는 AI를 활용해 작성",
+            role: "기획부터 개발, 배포까지 단독. 코드는 AI를 활용해 작성",
             summary: "PrivKeeper P 고객 문의의 유형을 나누고, 비슷한 과거 사례를 찾아 답변 초안을 만드는 도구입니다.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
@@ -690,7 +690,7 @@ export const ko: Content = {
                             text: "처음 쓴 ChromaDB는 로컬에서는 동작했지만 배포 환경의 패키지 제약 때문에 안정적으로 실행되지 않았습니다. 데이터가 작아 파일 하나로 관리할 수 있는 FAISS로 바꿨습니다.",
                         },
                         { label: "실패 처리", text: "분류에 실패하거나 검색 파일이 없을 때도 앱이 멈추지 않도록 대체 경로를 두었습니다." },
-                        { label: "현재 상태", text: "역량강화 과제로 마쳤고, 실제 문의 업무에는 적용하지 않았습니다." },
+                        { label: "현재 상태", text: "개발과 배포까지 마쳤고, 실제 문의 업무에는 적용하지 않았습니다." },
                     ],
                     links: [{ label: "벡터 검색 방식을 바꾼 기록", href: `${BLOG}/note/note-streamlit-vector-search-faiss/` }],
                 },
