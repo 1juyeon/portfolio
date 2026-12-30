@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Content, Figure as FigureName } from "@/content/types";
 
 function Architecture({ d }: { d: Content["figures"]["architecture"] }) {
@@ -80,6 +81,12 @@ export function Figure({ name, figures }: { name: FigureName; figures: Content["
                         <li key={step}>{step}</li>
                     ))}
                 </ol>
+            )}
+            {name === "diagnosticResult" && (
+                <a href="/diagnostic-result.png">
+                    <Image src="/diagnostic-result.png" width={1808} height={1036} sizes="(max-width: 900px) 100vw, 800px" alt={figures.diagnosticResult.alt} />
+                    <span>{figures.diagnosticResult.open}</span>
+                </a>
             )}
             <figcaption>{figures[name].caption}</figcaption>
         </figure>

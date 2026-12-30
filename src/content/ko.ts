@@ -35,16 +35,6 @@ export const ko: Content = {
         title: "장비의 실제 상태까지 확인하는 Java 백엔드 개발자",
         lede: "CCTV 카메라, 서버, 네트워크 장비의 비밀번호를 자동으로 바꾸는 보안 제품 PrivKeeper를 2023년부터 맡고 있습니다. 2019년부터 개발된 제품을 이어받아 Java 웹 서버와 C++ 통신 모듈을 함께 개발하고, 현장 장애도 직접 분석합니다.",
         primary: "대표 사례 보기",
-        record: {
-            title: "실제로 겪은 카메라의 비밀번호 변경 기록",
-            rows: [
-                { label: "변경 요청에 대한 응답", value: "오류", tone: "bad" },
-                { label: "제품의 처음 판정", value: "변경 실패", tone: "bad" },
-                { label: "새 비밀번호로 로그인", value: "성공", tone: "good" },
-                { label: "고친 뒤의 판정", value: "변경됨", tone: "good" },
-            ],
-            link: "어떻게 고쳤는지 보기",
-        },
         facts: [
             { value: "Java 8 → 25", label: "Spring 3 → 7까지 함께 전환" },
             { value: "보안기능 확인서", label: "국가 보안 요구사항 충족, 2026년 5월 발급" },
@@ -191,6 +181,11 @@ export const ko: Content = {
                 ["OpenSSL", "1.1.1", "3.5"],
                 ["libcurl", "7.55", "8"],
             ],
+        },
+        diagnosticResult: {
+            caption: "시험용 가짜 카메라로 실행한 화면. 새 비밀번호로 로그인되고 옛 비밀번호는 거부되는 것까지 확인한 뒤 성공으로 판정합니다.",
+            alt: "카메라 주소와 계정을 입력하는 칸, 접속 방식 선택, 통신 기록, 그리고 새 비밀번호로 재로그인을 확인했다는 성공 결과가 보이는 진단 도구 화면",
+            open: "크게 보기",
         },
         ragFlow: {
             caption: "문서를 읽어 권고와 보고서를 만드는 순서",
@@ -379,6 +374,7 @@ export const ko: Content = {
                 {
                     id: "design",
                     title: "설계",
+                    figure: "diagnosticResult",
                     rows: [
                         {
                             label: "만든 이유",

@@ -1,6 +1,6 @@
 export type Locale = "ko" | "en";
 
-export type Figure = "architecture" | "stateDecision" | "versions" | "ragFlow";
+export type Figure = "architecture" | "stateDecision" | "versions" | "ragFlow" | "diagnosticResult";
 
 /** 상세 페이지의 한 줄: 왼쪽 이름표 + 오른쪽 문단 또는 목록 */
 export type Row = { label: string; text?: string; items?: string[] };
@@ -48,11 +48,6 @@ export type Content = {
         title: string;
         lede: string;
         primary: string;
-        record: {
-            title: string;
-            rows: { label: string; value: string; tone: "bad" | "good" }[];
-            link: string;
-        };
         facts: { value: string; label: string }[];
     };
     cases: {
@@ -89,6 +84,7 @@ export type Content = {
         stateDecision: { caption: string; head: [string, string]; rows: [string, string][] };
         versions: { caption: string; head: [string, string, string]; rows: [string, string, string][] };
         ragFlow: { caption: string; steps: string[] };
+        diagnosticResult: { caption: string; alt: string; open: string };
     };
     details: Project[];
 };

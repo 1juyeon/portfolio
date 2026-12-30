@@ -35,16 +35,6 @@ export const en: Content = {
         title: "Java backend engineer who checks the device, not just the response",
         lede: "Since 2023 I have been the primary engineer on PrivKeeper, a security product that rotates passwords on CCTV cameras, servers and network devices. I took over a codebase started in 2019 and work on both the Java web server and the C++ communication module, and I trace field failures across the two.",
         primary: "See case studies",
-        record: {
-            title: "A real password change on one type of camera",
-            rows: [
-                { label: "Response to the change request", value: "Error", tone: "bad" },
-                { label: "Product's first verdict", value: "Not changed", tone: "bad" },
-                { label: "Login with the new password", value: "Success", tone: "good" },
-                { label: "Verdict after the fix", value: "Changed", tone: "good" },
-            ],
-            link: "See how it was fixed",
-        },
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
             { value: "Security verification", label: "met national requirements, issued May 2026" },
@@ -191,6 +181,11 @@ export const en: Content = {
                 ["OpenSSL", "1.1.1", "3.5"],
                 ["libcurl", "7.55", "8"],
             ],
+        },
+        diagnosticResult: {
+            caption: "Run against a fake test camera (the interface is in Korean). It reports success only after the new password logs in and the old one is refused.",
+            alt: "Diagnostic tool screen with camera address and account fields, protocol choices, the message log, and a success result confirming login with the new password",
+            open: "View full size",
         },
         ragFlow: {
             caption: "From documents to recommendations and reports",
@@ -376,6 +371,7 @@ export const en: Content = {
                 {
                     id: "design",
                     title: "Design",
+                    figure: "diagnosticResult",
                     rows: [
                         { label: "Why I built it", text: "Whenever a password would not change on a particular camera, someone had to open the logs and look for the cause. I wanted field installers without deep product knowledge to be able to find it too." },
                         {

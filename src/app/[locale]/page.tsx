@@ -38,18 +38,6 @@ export default function HomePage({ params: { locale } }: Props) {
                             {RESUME_URL ? <a href={RESUME_URL}>{c.ui.resume}</a> : <a href={BLOG}>{c.ui.blog}</a>}
                         </p>
                     </div>
-                    <div className="record">
-                        <h2>{c.hero.record.title}</h2>
-                        <dl>
-                            {c.hero.record.rows.map((row) => (
-                                <div key={row.label}>
-                                    <dt>{row.label}</dt>
-                                    <dd className={row.tone}>{row.value}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <Link href={`${main}#state`}>{c.hero.record.link}</Link>
-                    </div>
                     <dl className="facts">
                         {c.hero.facts.map((fact) => (
                             <div key={fact.value}>
