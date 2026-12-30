@@ -673,7 +673,7 @@ export const ko: Content = {
             title: "고객 문의 분류 도구",
             kind: "개인 프로젝트",
             period: "2025.04 ~ 2025.09",
-            role: "기획부터 개발, 배포까지 단독. 코드는 AI를 활용해 작성",
+            role: "개인 프로젝트. 기획부터 개발, 배포까지 단독. 코드는 AI를 활용해 작성",
             summary: "PrivKeeper P 고객 문의의 유형을 나누고, 비슷한 과거 사례를 찾아 답변 초안을 만드는 도구입니다.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [

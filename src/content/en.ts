@@ -655,7 +655,7 @@ export const en: Content = {
             title: "Customer inquiry classifier",
             kind: "Personal project",
             period: "Apr to Sep 2025",
-            role: "Sole developer, from planning to deployment. Code written with the help of AI",
+            role: "Personal project. Sole developer, from planning to deployment. Code written with the help of AI",
             summary: "A tool that classifies PrivKeeper P customer inquiries, finds similar past cases and drafts a reply.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
