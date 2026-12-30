@@ -40,7 +40,7 @@ export const en: Content = {
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
             { value: "Security verification", label: "met national requirements, issued May 2026" },
-            { value: "612 logs", label: "used to check a diagnostic tool built with AI" },
+            { value: "Field work", label: "from installation to finding the cause of failures" },
             { value: "Security features", label: "session reuse, audit logs, file integrity" },
         ],
     },
@@ -84,7 +84,7 @@ export const en: Content = {
         rows: [
             { label: "What I hand to AI", text: "Writing code, looking up specifications and writing tests. I built the camera diagnostic tool and the customer inquiry classifier this way." },
             { label: "What I decide", text: "What to build, what to leave out and what counts as success. For the diagnostic tool, success means logging in again with the new password, not a normal response from the camera." },
-            { label: "How I check", text: "Repeated tests against a fake camera, hands-on tests with real cameras, and a comparison with the original records of 612 product log entries." },
+            { label: "How I check", text: "Repeated tests against a fake camera, then hands-on checks of the results with real cameras." },
         ],
         example: { title: "Correcting a guess", text: "The AI once made the tool label PTZ control permission “unsupported” based on a single camera. I asked for the evidence, collected the response from the real camera again, and had the guessed verdict fixed." },
         links: [
@@ -512,11 +512,7 @@ export const en: Content = {
                             text: "I found verdicts the AI had added without evidence and had them removed. When the result cannot be known, the tool says so instead of reporting success or failure.",
                         },
                         { label: "Without devices", text: "A fake camera server lets me check repeatedly that verdicts have not changed." },
-                        {
-                            label: "Against real logs",
-                            text: "I compared the tool's reading of 612 product logs with the originals and cut disagreements with the product's verdict from 22 to 1. In the remaining one, the camera had refused the change and the product had wrongly logged a success.",
-                        },
-                        { label: "Limits", text: "612 is the number of logs used to check the tool, not the number of failures solved. So far only I use the tool, so its effect in the field is unconfirmed." },
+                        { label: "Limits", text: "So far only I use the tool, so its effect in the field is unconfirmed." },
                     ],
                 },
             ],
