@@ -39,7 +39,7 @@ export const en: Content = {
         primary: "See case studies",
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
-            { value: "Security verification", label: "met national requirements, issued May 2026" },
+            { value: "Security verification", label: "against NIS requirements, issued May 2026" },
             { value: "Field work", label: "from installation to finding the cause of failures" },
             { value: "Security features", label: "session reuse, audit logs, file integrity" },
         ],
@@ -57,19 +57,19 @@ export const en: Content = {
                 id: "platform",
                 title: "From Java 8 and Spring 3 to Java 25 and Spring 7",
                 text: "The product ran on Spring 3.1 from 2012 and the unsupported Log4j 1.x. Changing everything at once would have hidden the cause of any failure, so I split the work into five stages.",
-                result: "The original database was kept as a way back, and each stage was checked before the next.",
+                result: "The original database was kept for rollback, and each stage was verified before the next.",
             },
             {
-                id: "db",
-                title: "Changing the database password without a restart",
-                text: "Changing the password used to restart Tomcat. After the migration, shutdown took longer and the restart began to fail.",
-                result: "Only the connection pool is rebuilt, so the new password applies without a restart.",
+                id: "security",
+                title: "Obtaining the security verification needed for public sector sales",
+                text: "To be sold to public institutions in Korea, the product had to meet the National Intelligence Service's security requirements and pass an evaluation.",
+                result: "I built KEK/DEK envelope encryption, session reuse protection, audit records and regular self-tests. After every finding from the evaluation was resolved, the verification was issued in May 2026.",
             },
             {
-                id: "switch",
-                title: "Moving switch commands from code to templates",
-                text: "Console commands differ by vendor, so each new vendor used to need another Java class.",
-                result: "I built a way to define the commands in JSON and applied it to a Cisco model. It is not yet used at customer sites.",
+                id: "incidents",
+                title: "A product that froze when its database stopped responding",
+                text: "When the database stopped responding, the product froze without logging an error, and the service could not be stopped. Database waits had no timeout.",
+                result: "I set timeouts and tested by suspending the database. Errors were logged within about 10 seconds, and the product recovered without a restart once the database came back.",
             },
         ],
     },
@@ -86,7 +86,6 @@ export const en: Content = {
             { label: "What I decide", text: "What to build, what to leave out and what counts as success. For the diagnostic tool, success means logging in again with the new password, not a normal response from the camera." },
             { label: "How I check", text: "Repeated tests against a fake camera, then hands-on checks of the results with real cameras." },
         ],
-        example: { title: "Correcting a guess", text: "The AI once made the tool label PTZ control permission “unsupported” based on a single camera. I asked for the evidence, collected the response from the real camera again, and had the guessed verdict fixed." },
         links: [
             { slug: "camera-diagnostic", label: "Camera password change diagnostics" },
             { slug: "aiauto", label: "Customer inquiry classifier" },
@@ -100,10 +99,10 @@ export const en: Content = {
         items: [
             "Primary engineer for PrivKeeper P: development, maintenance and customer technical support.",
             "Visit customer sites to install and update the product and to resolve problems there. I also build the installers and keep the change history for each version.",
-            "Took the main role in obtaining a national security function verification: security features, submission documents and work with the evaluators.",
+            "Took the main role in obtaining a security function verification: built features to the National Intelligence Service's security requirements, wrote the submission documents and worked with the evaluators.",
             "Worked with customers, device vendors and partners by sending clear symptoms, reproduction steps and logs, then narrowing down causes together.",
             "In my first months, took over and completed Good Software (GS) certification for a video anonymization product in C#, part of a government project.",
-            "Contributing to the LLM part of a government R&D project that uses vision language models.",
+            "Contributing to the LLM part of a government R&D project that uses vision language models. I researched RAG designs and compared three local LLMs for Korean reports.",
         ],
         educationTitle: "Education, training and licenses",
         education: [
@@ -125,7 +124,7 @@ export const en: Content = {
             { name: "C++, JNI", where: "Camera and Windows server communication, encryption and integrity checks" },
             { name: "OpenSSL, libcurl, gSOAP", where: "Custom Windows builds, upgrades, TLS and Digest authentication problems" },
             { name: "ONVIF, SUNAPI, SSH", where: "Cameras, Linux servers and network switches" },
-            { name: "Go, C#, Qt", where: "Three diagnostic and inspection tools" },
+            { name: "Go, C#, Qt", where: "Camera diagnostics, broadcast signal inspection and password recovery tools" },
             { name: "Python, FAISS, Gemini, GPT", where: "Tool that classifies customer inquiries and drafts replies" },
             { name: "Claude Code, ChatGPT", where: "Writing code, research and tests" },
         ],
@@ -176,7 +175,7 @@ export const en: Content = {
             viaNative: "JNI",
             viaSsh: "SSH",
             nativeTargets: ["Cameras (ONVIF, SUNAPI)", "Video management server (SDK)", "Windows servers"],
-            sshTargets: ["Linux servers", "Network switches (JSON templates)"],
+            sshTargets: ["Linux servers", "Network switches"],
         },
         stateDecision: {
             caption: "The final verdict comes from logging in again after the change request. My fix was to the first row. The other two rules were already in the product.",
@@ -318,10 +317,10 @@ export const en: Content = {
                             label: "What I worked on",
                             items: [
                                 "Took over a product in development since 2019. I am the only developer on the web server and the C++ module. A single site manages from under 100 to about 800 devices.",
-                                "Added two network switch vendors and fixed password change failures on Linux and Windows servers.",
+                                "Fixed password change failures on Linux and Windows servers and added support for sudo accounts on Linux. I also added two network switch vendors, which are not yet used at customer sites.",
                                 "Changed both the Java web server and the C++ module, and traced failures that cross the two.",
-                                "Install and update the product at customer sites, and document installation, deployment order and troubleshooting steps.",
-                                "Added TLS to the video management server connection and support for cameras registered twice on it, along with IP access settings and a responsive interface.",
+                                "Install and update the product at customer sites. I shipped 11 releases plus patches from November 2023 to October 2025, and documented installation, recovery and troubleshooting steps.",
+                                "Added TLS to the video management server connection and support for cameras registered twice on it, along with device list sorting and search, Excel export, IP access control, a responsive interface and licenses per device type.",
                             ],
                         },
                     ],
@@ -358,6 +357,32 @@ export const en: Content = {
                     links: [{ label: "Full responses and root cause analysis on the blog (Korean)", href: `${BLOG}/error/error-onvif-password-changed-soap-result-mismatch/` }],
                 },
                 {
+                    id: "access",
+                    title: "Finding the right camera protocol automatically",
+                    rows: [
+                        {
+                            label: "Problem",
+                            text: "Each camera model had to be registered in the database with its protocol, ONVIF or SUNAPI. Unregistered models were tried only over ONVIF, so cameras that support only SUNAPI always failed. A wrong http or https setting also caused failures.",
+                        },
+                        {
+                            label: "Fix",
+                            text: "Starting from the registered settings, the product tries combinations of http/https and the two protocols. It first finds one that logs in with the current password, then uses only that protocol for the change.",
+                        },
+                        {
+                            label: "Safeguards",
+                            text: "Even after a success response, the product logs in again with the new password. If the camera state is unclear or the new password is rejected, it stops trying.",
+                        },
+                        {
+                            label: "What went wrong first",
+                            text: "My first version trusted the success response and recorded unchanged cameras as changed. The C++ module was returning success even for an HTTP 400 response. I added the login check and made the module parse SOAP faults into specific error codes.",
+                        },
+                        {
+                            label: "Result",
+                            text: "Passwords can be changed without registering the protocol for each model first.",
+                        },
+                    ],
+                },
+                {
                     id: "platform",
                     title: "From Java 8 and Spring 3 to Java 25 and Spring 7",
                     figure: "versions",
@@ -370,9 +395,9 @@ export const en: Content = {
                         {
                             label: "Work",
                             items: [
-                                "Moved PostgreSQL to the new version while keeping the original intact, then switched ports. The original remained as a way back.",
-                                "Moved from javax to jakarta, and handled two behavior changes: authentication is no longer saved to the session automatically, and URL extension mapping is gone.",
-                                "Some cameras close TLS connections in a way OpenSSL 3 treats as an error. I allowed that only for camera traffic.",
+                                "Moved PostgreSQL to the new version while keeping the original intact, then switched ports. The original remained available for rollback.",
+                                "Moved from javax to jakarta, changing 159 files in that stage alone, and handled two behavior changes: authentication is no longer saved to the session automatically, and URL extension mapping is gone.",
+                                "Upgraded gSOAP from a 2013 version and regenerated the ONVIF client code. Some cameras close TLS connections in a way OpenSSL 3 treats as an error. I allowed that only for camera traffic.",
                                 "After the migration, SSH connections to recent Linux servers failed, so I replaced the SSH library. Old algorithms stay only at the end of the priority list, for older devices.",
                             ],
                         },
@@ -389,6 +414,37 @@ export const en: Content = {
                     links: [
                         { label: "Splitting the upgrade into stages (Korean)", href: `${BLOG}/note/note-library-upgrade-staging/` },
                         { label: "What I checked in the Jakarta migration (Korean)", href: `${BLOG}/note/note-javax-jakarta-upgrade-decision/` },
+                    ],
+                },
+                {
+                    id: "incidents",
+                    title: "Field incident analysis",
+                    rows: [
+                        {
+                            label: "Unresponsive database",
+                            items: [
+                                "Symptom: the product froze without logging an error, and Tomcat could not finish stopping.",
+                                "Cause: database connections and responses had no timeout, so the product waited forever.",
+                                "Verification: in a test environment with timeouts set, I suspended the database process. Errors were logged within about 10 seconds and Tomcat stopped within a minute. The product recovered without a restart once the database came back.",
+                                "Limit: I did not find the root cause of the database hang itself.",
+                            ],
+                        },
+                        {
+                            label: "Repeating scheduled job",
+                            items: [
+                                "Symptom: a password change job ran about 600 times a day, and the passwords of some cameras were lost.",
+                                "Cause: a video management server integration error ended the job abnormally, so its next run time was never updated. The scheduler, which runs every minute, kept starting the same job.",
+                                "Response: I applied a patch on site and recovered the cameras by finding their earlier passwords in the logs.",
+                            ],
+                        },
+                        {
+                            label: "Out of memory",
+                            text: "The device page loaded the entire change history and crashed the server with an OutOfMemory error. It now loads only the latest 20 records, and stored history is limited to 50,000.",
+                        },
+                        {
+                            label: "Windows 11 24H2",
+                            text: "Password changes were rejected after the update. I switched to the administrative reset API without lowering the security settings on the target PC.",
+                        },
                     ],
                 },
                 {
@@ -430,43 +486,45 @@ export const en: Content = {
                     links: [{ label: "Keeping settings, database and backups consistent (Korean)", href: `${BLOG}/note/note-db-password-change-consistency/` }],
                 },
                 {
-                    id: "switch",
-                    title: "Moving switch commands from code to templates",
-                    rows: [
-                        {
-                            label: "Problem",
-                            text: "Console commands and output differ by switch vendor and model. I added two vendors as Java classes, as the product had always done, and saw that every new device meant a code change and a release.",
-                        },
-                        {
-                            label: "Fix",
-                            text: "The commands for connecting, setting the password and saving, along with the expected output, moved into JSON templates. I also wrote a guide for creating them.",
-                        },
-                        { label: "Result", text: "I applied a template to a Cisco model, and also updated the code that chooses how each model is handled." },
-                        { label: "Limits", text: "It has not been used at a customer site yet." },
-                    ],
-                    links: [{ label: "Extending SSH device control with JSON templates (Korean)", href: `${BLOG}/note/note-network-device-json-template/` }],
-                },
-                {
                     id: "security",
                     title: "Obtaining the security function verification",
-                    lead: "I took the main role in obtaining the security function verification required for public sector sales in Korea: implementation, documents and work with the evaluators. The design direction was agreed as a team, and I did the detailed design and implementation.",
+                    lead: "From January to May 2026 I built features to the password management section of the Korean National Intelligence Service's security requirements for government IT products. I also took the main role in the documents and the work with the evaluators. The design direction was agreed as a team, and I did the detailed design and implementation.",
                     rows: [
                         {
-                            label: "Built",
-                            items: [
-                                "Integrity checks that detect modified files, verification of update files, and self-tests that run every five minutes in operation.",
-                                "Separate keys: one encrypts device passwords, another protects that key. This was the hardest part, and I asked the evaluators about the expected approach before building it.",
-                                "New session ID at login, no reuse of logged-out sessions.",
-                                "A check that each session matches the login state held on the server. Copying a session value is not enough, even from the same IP address.",
-                            ],
+                            label: "Encryption keys",
+                            text: "Each device needs its own key, and that key must be stored safely. Passwords are encrypted with a key per device (DEK), and each DEK is encrypted with a key derived from administrator input (KEK). The KEK is never stored, and used keys are overwritten in memory. This was the hardest part, and I asked the evaluators about the expected approach before building it.",
+                        },
+                        {
+                            label: "Password changes",
+                            text: "Passwords must be unpredictable and changed within 90 days. I moved password generation to a standard random generator (DRBG) and limited the automatic change interval to 90 days.",
+                        },
+                        {
+                            label: "Login and sessions",
+                            text: "Login data must not be reusable, and one account must not be used from two places at once. The session ID changes at login, and logged-out or copied sessions and duplicate logins are blocked.",
+                        },
+                        {
+                            label: "Self-tests",
+                            text: "The product must check itself at startup and while running. Self-tests run every five minutes, and files whose contents or names have changed are shown to the administrator.",
+                        },
+                        {
+                            label: "Audit records",
+                            text: "Key events must be recorded with the time, the actor and the outcome. I added the missing records for failed logins, ended sessions and access attempts from blocked IP addresses.",
+                        },
+                        {
+                            label: "Backup and recovery",
+                            text: "The latest passwords must be recoverable after a failure. They are backed up in encrypted form, and I built a standalone Go tool that decrypts the backup even when the product is down.",
                         },
                         {
                             label: "Documents",
-                            text: "Wrote the implementation specification, self-test report, product description and vulnerability fix report, and kept them consistent with the code.",
+                            text: "Wrote the implementation specification, self-test report, product description and vulnerability fix report, and kept them consistent with the code. Of 59 self-test items, 43 passed and none failed. The rest were not applicable or optional.",
                         },
                         {
                             label: "Result",
-                            text: "An outside body checked the implementation against the requirements by April 2025. The formal evaluation followed, and the security function verification was issued in May 2026. Following the evaluators' findings, I blocked reuse of logged-out sessions, added missing audit records and widened the integrity checks.",
+                            text: "Every finding from the evaluators was resolved, and the security function verification was issued in May 2026.",
+                        },
+                        {
+                            label: "Earlier work",
+                            text: "From March 2024 I designed and built integrity checks, self-tests, and signature verification with rollback for update files. An outside body completed its security conformity check in April 2025.",
                         },
                     ],
                     links: [{ label: "Notes on key separation and failure states (Korean)", href: `${BLOG}/note/note-kek-dek-runtime-master-password/` }],
@@ -597,7 +655,7 @@ export const en: Content = {
             title: "Customer inquiry classifier",
             kind: "Internal AI training project",
             period: "Apr to Sep 2025",
-            role: "Most of the design and development. Code written with the help of AI",
+            role: "Main developer in a team of four: UI, database and SMS integration. Code written with the help of AI",
             summary: "A tool that classifies PrivKeeper P customer inquiries, finds similar past cases and drafts a reply.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [

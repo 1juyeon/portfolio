@@ -113,10 +113,6 @@ export default function HomePage({ params: { locale } }: Props) {
                                 </div>
                             ))}
                         </dl>
-                        <div className="ai-example">
-                            <h3>{c.ai.example.title}</h3>
-                            <p>{c.ai.example.text}</p>
-                        </div>
                         <ul className="ai-links">
                             {c.ai.links.map((link) => (
                                 <li key={link.slug}>

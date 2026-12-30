@@ -67,7 +67,6 @@ export type Content = {
         title: string;
         note: string;
         rows: { label: string; text: string }[];
-        example: { title: string; text: string };
         links: { slug: string; label: string }[];
     };
     career: {
