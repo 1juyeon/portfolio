@@ -33,7 +33,7 @@ export const ko: Content = {
     hero: {
         name: "원주연 · 보안 솔루션 개발",
         title: "장비의 실제 상태까지 확인하는 Java 백엔드 개발자",
-        lede: "CCTV 카메라, 서버, 네트워크 장비의 비밀번호를 자동으로 바꾸는 보안 제품 PrivKeeper를 2023년부터 맡고 있습니다. 2019년부터 개발된 제품을 이어받아 Java 웹 서버와 C++ 통신 모듈을 함께 개발하고, 현장 장애도 직접 분석합니다.",
+        lede: "CCTV 카메라, 서버, 네트워크 장비의 비밀번호를 자동으로 바꾸는 보안 제품 PrivKeeper P를 2023년부터 맡고 있습니다. 2019년부터 개발된 제품을 이어받아 Java 웹 서버와 C++ 통신 모듈을 함께 개발하고, 현장 장애도 직접 분석합니다.",
         primary: "대표 사례 보기",
         facts: [
             { value: "Java 8 → 25", label: "Spring 3 → 7까지 함께 전환" },
@@ -82,7 +82,7 @@ export const ko: Content = {
         role: "백엔드 · 보안 솔루션 개발",
         period: "2023.05 ~ 현재",
         items: [
-            "PrivKeeper의 개발, 유지보수, 고객 기술지원을 주 담당자로 맡고 있습니다.",
+            "PrivKeeper P의 개발, 유지보수, 고객 기술지원을 주 담당자로 맡고 있습니다.",
             "보안 기능 구현, 제출 문서 작성, 시험기관 대응을 주로 맡아 보안기능 확인서를 발급받았습니다.",
             "고객사, 장비 제조사, 협력사에 현상과 재현 조건, 로그를 정리해 전달하고 원인을 함께 좁혔습니다.",
             "입사 초기에는 정부 과제로 진행하던 영상 비식별화 제품(C#)의 GS 인증을 이어받아 마무리했습니다.",
@@ -103,7 +103,7 @@ export const ko: Content = {
     skills: {
         title: "기술과 사용한 곳",
         rows: [
-            { name: "Java, Spring, Spring Security", where: "PrivKeeper 웹 서버, 인증과 세션, 예약 작업" },
+            { name: "Java, Spring, Spring Security", where: "PrivKeeper P 웹 서버, 인증과 세션, 예약 작업" },
             { name: "PostgreSQL, MyBatis, DBCP2", where: "14에서 18로 이전, 커넥션 풀 교체, 변경 이력 관리" },
             { name: "C++, JNI", where: "카메라와 Windows 서버 통신 모듈, 암호화와 무결성 검사" },
             { name: "OpenSSL, libcurl, gSOAP", where: "Windows용 직접 빌드, 버전 교체, TLS와 Digest 인증 문제 분석" },
@@ -148,7 +148,7 @@ export const ko: Content = {
     },
     figures: {
         architecture: {
-            caption: "PrivKeeper의 구성. 장비 종류에 따라 C++ 모듈을 거치거나 Java에서 SSH로 직접 접속합니다.",
+            caption: "PrivKeeper P의 구성. 장비 종류에 따라 C++ 모듈을 거치거나 Java에서 SSH로 직접 접속합니다.",
             browser: "관리자 브라우저",
             server: "Java 웹 서버 (Spring, Tomcat)",
             serverParts: ["인증, 세션, 접근 제어", "예약 변경 작업", "변경 이력, 감사 기록"],
@@ -182,10 +182,43 @@ export const ko: Content = {
                 ["libcurl", "7.55", "8"],
             ],
         },
-        diagnosticResult: {
-            caption: "시험용 가짜 카메라로 실행한 화면. 새 비밀번호로 로그인되고 옛 비밀번호는 거부되는 것까지 확인한 뒤 성공으로 판정합니다.",
-            alt: "카메라 주소와 계정을 입력하는 칸, 접속 방식 선택, 통신 기록, 그리고 새 비밀번호로 재로그인을 확인했다는 성공 결과가 보이는 진단 도구 화면",
+        diagnosticScreens: {
+            caption: "시험용 가짜 카메라와 예시 데이터로 실행한 화면입니다. VMS 탭은 서버에 연결하지 않고 예시 목록만 넣었고, 연동 제품 이름은 가렸습니다.",
             open: "크게 보기",
+            items: [
+                {
+                    src: "/diagnostic/camera.png",
+                    width: 1766,
+                    height: 1073,
+                    title: "카메라",
+                    text: "비밀번호를 바꾼 뒤 새 비밀번호로 다시 로그인해 보고, 옛 비밀번호가 막혔는지까지 확인합니다.",
+                    alt: "카메라 탭. 비밀번호 변경 후 새 비밀번호로 재로그인을 확인했다는 성공 결과",
+                },
+                {
+                    src: "/diagnostic/vms.png",
+                    width: 1766,
+                    height: 854,
+                    title: "VMS",
+                    text: "영상 관리 서버(VMS)에 등록된 카메라 목록을 가져와, 카메라와 서버의 비밀번호가 같은지 한 대씩 확인하거나 바꿉니다.",
+                    alt: "VMS 탭. 서버 로그인 칸과 카메라 목록, 카메라마다 검증과 변경 버튼",
+                },
+                {
+                    src: "/diagnostic/accounts.png",
+                    width: 1766,
+                    height: 1073,
+                    title: "계정 관리",
+                    text: "카메라에 등록된 계정과 권한을 조회하고 추가, 수정, 삭제합니다.",
+                    alt: "계정 관리 탭. admin과 operator 계정의 권한 목록과 수정 칸",
+                },
+                {
+                    src: "/diagnostic/logs.png",
+                    width: 1766,
+                    height: 1073,
+                    title: "로그 분석",
+                    text: "제품 로그에서 비밀번호 확인과 변경 기록을 찾아, 실패한 이유를 한 줄로 보여줍니다.",
+                    alt: "로그 분석 탭. 성공 1건과 실패 2건의 이유를 보여주는 표",
+                },
+            ],
         },
         ragFlow: {
             caption: "문서를 읽어 권고와 보고서를 만드는 순서",
@@ -195,7 +228,7 @@ export const ko: Content = {
     details: [
         {
             slug: "privkeeperp",
-            title: "PrivKeeper",
+            title: "PrivKeeper P",
             kind: "장비 비밀번호 관리 보안 제품",
             period: "2023.05 ~ 현재",
             role: "주 담당 개발자. 웹 서버와 C++ 모듈 개발, 보안 요구사항 대응, 고객 장애 분석",
@@ -372,9 +405,14 @@ export const ko: Content = {
             stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
             sections: [
                 {
+                    id: "screens",
+                    title: "화면",
+                    figure: "diagnosticScreens",
+                    rows: [],
+                },
+                {
                     id: "design",
                     title: "설계",
-                    figure: "diagnosticResult",
                     rows: [
                         {
                             label: "만든 이유",
@@ -415,7 +453,7 @@ export const ko: Content = {
             title: "OnviProbe",
             kind: "ONVIF 카메라 사전 점검 도구",
             role: "기획, 설계, 개발 전체",
-            summary: "PrivKeeper로 비밀번호를 바꿀 수 있는 카메라인지, 비밀번호를 바꾸지 않고 미리 알아보는 도구입니다.",
+            summary: "PrivKeeper P로 비밀번호를 바꿀 수 있는 카메라인지, 비밀번호를 바꾸지 않고 미리 알아보는 도구입니다.",
             stack: ["Go", "ONVIF", "SOAP", "WS-Security"],
             sections: [
                 {
@@ -491,7 +529,7 @@ export const ko: Content = {
             kind: "사내 AI 역량강화 과제",
             period: "2025.04 ~ 2025.09",
             role: "설계와 개발 대부분",
-            summary: "PrivKeeper 고객 문의의 유형을 나누고, 비슷한 과거 사례를 찾아 답변 초안을 만드는 도구입니다.",
+            summary: "PrivKeeper P 고객 문의의 유형을 나누고, 비슷한 과거 사례를 찾아 답변 초안을 만드는 도구입니다.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
                 {

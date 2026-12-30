@@ -33,7 +33,7 @@ export const en: Content = {
     hero: {
         name: "Juyeon Won · Security products",
         title: "Java backend engineer who checks the device, not just the response",
-        lede: "Since 2023 I have been the primary engineer on PrivKeeper, a security product that rotates passwords on CCTV cameras, servers and network devices. I took over a codebase started in 2019 and work on both the Java web server and the C++ communication module, and I trace field failures across the two.",
+        lede: "Since 2023 I have been the primary engineer on PrivKeeper P, a security product that rotates passwords on CCTV cameras, servers and network devices. I took over a codebase started in 2019 and work on both the Java web server and the C++ communication module, and I trace field failures across the two.",
         primary: "See case studies",
         facts: [
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
@@ -82,7 +82,7 @@ export const en: Content = {
         role: "Backend and security product development",
         period: "May 2023 to present",
         items: [
-            "Primary engineer for PrivKeeper: development, maintenance and customer technical support.",
+            "Primary engineer for PrivKeeper P: development, maintenance and customer technical support.",
             "Took the main role in obtaining a national security function verification: security features, submission documents and work with the evaluators.",
             "Worked with customers, device vendors and partners by sending clear symptoms, reproduction steps and logs, then narrowing down causes together.",
             "In my first months, took over and completed Good Software (GS) certification for a video anonymization product in C#, part of a government project.",
@@ -103,7 +103,7 @@ export const en: Content = {
     skills: {
         title: "Skills and where I used them",
         rows: [
-            { name: "Java, Spring, Spring Security", where: "PrivKeeper web server, authentication and sessions, scheduled jobs" },
+            { name: "Java, Spring, Spring Security", where: "PrivKeeper P web server, authentication and sessions, scheduled jobs" },
             { name: "PostgreSQL, MyBatis, DBCP2", where: "Migration from 14 to 18, connection pool replacement, change history" },
             { name: "C++, JNI", where: "Camera and Windows server communication, encryption and integrity checks" },
             { name: "OpenSSL, libcurl, gSOAP", where: "Custom Windows builds, upgrades, TLS and Digest authentication problems" },
@@ -148,7 +148,7 @@ export const en: Content = {
     },
     figures: {
         architecture: {
-            caption: "How PrivKeeper is put together. Depending on the device, it goes through the C++ module or connects from Java over SSH.",
+            caption: "How PrivKeeper P is put together. Depending on the device, it goes through the C++ module or connects from Java over SSH.",
             browser: "Administrator's browser",
             server: "Java web server (Spring, Tomcat)",
             serverParts: ["Authentication, sessions, access control", "Scheduled password changes", "Change history, audit records"],
@@ -182,10 +182,43 @@ export const en: Content = {
                 ["libcurl", "7.55", "8"],
             ],
         },
-        diagnosticResult: {
-            caption: "Run against a fake test camera (the interface is in Korean). It reports success only after the new password logs in and the old one is refused.",
-            alt: "Diagnostic tool screen with camera address and account fields, protocol choices, the message log, and a success result confirming login with the new password",
+        diagnosticScreens: {
+            caption: "Run with a fake test camera and sample data; the interface is in Korean. The VMS tab shows a sample list without a server connection, and the name of the integrated product is masked.",
             open: "View full size",
+            items: [
+                {
+                    src: "/diagnostic/camera.png",
+                    width: 1766,
+                    height: 1073,
+                    title: "Camera",
+                    text: "After changing a password, it logs in again with the new one and checks that the old one is refused.",
+                    alt: "Camera tab with a success result confirming login with the new password",
+                },
+                {
+                    src: "/diagnostic/vms.png",
+                    width: 1766,
+                    height: 854,
+                    title: "VMS",
+                    text: "Lists the cameras registered on a video management server (VMS), then checks or changes each one so the camera and the server hold the same password.",
+                    alt: "VMS tab with server login fields and a camera list with check and change buttons",
+                },
+                {
+                    src: "/diagnostic/accounts.png",
+                    width: 1766,
+                    height: 1073,
+                    title: "Accounts",
+                    text: "Shows the accounts and permissions on a camera, and adds, edits or deletes them.",
+                    alt: "Accounts tab listing the admin and operator accounts with their permissions",
+                },
+                {
+                    src: "/diagnostic/logs.png",
+                    width: 1766,
+                    height: 1073,
+                    title: "Log analysis",
+                    text: "Finds password checks and changes in the product logs and gives the reason for each failure in one line.",
+                    alt: "Log analysis tab with one success and two failures, each with its reason",
+                },
+            ],
         },
         ragFlow: {
             caption: "From documents to recommendations and reports",
@@ -195,7 +228,7 @@ export const en: Content = {
     details: [
         {
             slug: "privkeeperp",
-            title: "PrivKeeper",
+            title: "PrivKeeper P",
             kind: "Device password management product",
             period: "May 2023 to present",
             role: "Primary engineer: web server, C++ module, security requirements and field failure analysis",
@@ -369,9 +402,14 @@ export const en: Content = {
             stack: ["C#", "WPF", "ONVIF", "SUNAPI"],
             sections: [
                 {
+                    id: "screens",
+                    title: "Screens",
+                    figure: "diagnosticScreens",
+                    rows: [],
+                },
+                {
                     id: "design",
                     title: "Design",
-                    figure: "diagnosticResult",
                     rows: [
                         { label: "Why I built it", text: "Whenever a password would not change on a particular camera, someone had to open the logs and look for the cause. I wanted field installers without deep product knowledge to be able to find it too." },
                         {
@@ -403,7 +441,7 @@ export const en: Content = {
             title: "OnviProbe",
             kind: "ONVIF camera pre-check tool",
             role: "Planning, design and development",
-            summary: "A tool that predicts whether PrivKeeper can change a camera's password, without changing it.",
+            summary: "A tool that predicts whether PrivKeeper P can change a camera's password, without changing it.",
             stack: ["Go", "ONVIF", "SOAP", "WS-Security"],
             sections: [
                 {
@@ -473,7 +511,7 @@ export const en: Content = {
             kind: "Internal AI training project",
             period: "Apr to Sep 2025",
             role: "Most of the design and development",
-            summary: "A tool that classifies PrivKeeper customer inquiries, finds similar past cases and drafts a reply.",
+            summary: "A tool that classifies PrivKeeper P customer inquiries, finds similar past cases and drafts a reply.",
             stack: ["Python", "Streamlit", "FAISS", "Gemini", "GPT"],
             sections: [
                 {

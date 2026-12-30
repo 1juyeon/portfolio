@@ -82,11 +82,22 @@ export function Figure({ name, figures }: { name: FigureName; figures: Content["
                     ))}
                 </ol>
             )}
-            {name === "diagnosticResult" && (
-                <a href="/diagnostic-result.png">
-                    <Image src="/diagnostic-result.png" width={1808} height={1036} sizes="(max-width: 900px) 100vw, 800px" alt={figures.diagnosticResult.alt} />
-                    <span>{figures.diagnosticResult.open}</span>
-                </a>
+            {name === "diagnosticScreens" && (
+                <div className="screens">
+                    {figures.diagnosticScreens.items.map((item) => (
+                        <div key={item.src}>
+                            <h3>{item.title}</h3>
+                            <p>{item.text}</p>
+                            <a href={item.src}>
+                                <Image src={item.src} width={item.width} height={item.height} sizes="(max-width: 900px) 100vw, 800px" alt={item.alt} />
+                                <span>
+                                    {figures.diagnosticScreens.open}
+                                    <span className="sr-only"> ({item.title})</span>
+                                </span>
+                            </a>
+                        </div>
+                    ))}
+                </div>
             )}
             <figcaption>{figures[name].caption}</figcaption>
         </figure>

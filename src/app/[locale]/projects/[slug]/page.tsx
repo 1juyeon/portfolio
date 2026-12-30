@@ -78,7 +78,7 @@ export default function ProjectPage({ params: { locale, slug } }: Props) {
                                 <h2>{s.title}</h2>
                                 {s.lead && <p className="case-lead">{s.lead}</p>}
                                 {s.figure && <Figure name={s.figure} figures={c.figures} />}
-                                <dl className="rows">
+                                {s.rows.length > 0 && <dl className="rows">
                                     {s.rows.map((row) => (
                                         <div key={row.label}>
                                             <dt>{row.label}</dt>
@@ -94,7 +94,7 @@ export default function ProjectPage({ params: { locale, slug } }: Props) {
                                             </dd>
                                         </div>
                                     ))}
-                                </dl>
+                                </dl>}
                                 {s.links && (
                                     <ul className="case-links">
                                         {s.links.map((link) => (
