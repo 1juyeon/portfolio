@@ -41,7 +41,7 @@ export const en: Content = {
             { value: "Java 8 → 25", label: "together with Spring 3 → 7" },
             { value: "Security verification", label: "against NIS requirements, issued May 2026" },
             { value: "Field work", label: "from installation to finding the cause of failures" },
-            { value: "Security features", label: "session reuse, audit logs, file integrity" },
+            { value: "Java · C++", label: "from the web server to the device communication module" },
         ],
     },
     cases: {
@@ -123,7 +123,7 @@ export const en: Content = {
             { name: "PostgreSQL, MyBatis, DBCP2", where: "Migration from 14 to 18, connection pool replacement, change history" },
             { name: "C++, JNI", where: "Camera and Windows server communication, encryption and integrity checks" },
             { name: "OpenSSL, libcurl, gSOAP", where: "Custom Windows builds, upgrades, TLS and Digest authentication problems" },
-            { name: "ONVIF, SUNAPI, SSH", where: "Cameras, Linux servers and network switches" },
+            { name: "ONVIF, SUNAPI, SSH", where: "Cameras and Linux servers" },
             { name: "Go, C#, Qt", where: "Camera diagnostics, broadcast signal inspection and password recovery tools" },
             { name: "Python, FAISS, Gemini, GPT", where: "Tool that classifies customer inquiries and drafts replies" },
             { name: "Claude Code, ChatGPT", where: "Writing code, research and tests" },
@@ -161,7 +161,7 @@ export const en: Content = {
     },
     contact: {
         title: "Contact",
-        text: "For roles or collaboration, email is the best way to reach me.",
+        text: "For job opportunities or any questions, feel free to reach me by email or phone.",
     },
     figures: {
         architecture: {
@@ -317,7 +317,7 @@ export const en: Content = {
                             label: "What I worked on",
                             items: [
                                 "Took over a product in development since 2019. I am the only developer on the web server and the C++ module. A single site manages from under 100 to about 800 devices.",
-                                "Fixed password change failures on Linux and Windows servers and added support for sudo accounts on Linux. I also added two network switch vendors, which are not yet used at customer sites.",
+                                "Fixed password change failures on Linux and Windows servers and added support for sudo accounts on Linux.",
                                 "Changed both the Java web server and the C++ module, and traced failures that cross the two.",
                                 "Install and update the product at customer sites. I shipped 11 releases plus patches from November 2023 to October 2025, and documented installation, recovery and troubleshooting steps.",
                                 "Added TLS to the video management server connection and support for cameras registered twice on it, along with device list sorting and search, Excel export, IP access control, a responsive interface and licenses per device type.",
@@ -398,7 +398,7 @@ export const en: Content = {
                                 "Moved PostgreSQL to the new version while keeping the original intact, then switched ports. The original remained available for rollback.",
                                 "Moved from javax to jakarta, changing 159 files in that stage alone, and handled two behavior changes: authentication is no longer saved to the session automatically, and URL extension mapping is gone.",
                                 "Upgraded gSOAP from a 2013 version and regenerated the ONVIF client code. Some cameras close TLS connections in a way OpenSSL 3 treats as an error. I allowed that only for camera traffic.",
-                                "After the migration, SSH connections to recent Linux servers failed, so I replaced the SSH library. Old algorithms stay only at the end of the priority list, for older devices.",
+                                "After the migration, SSH connections to recent Linux servers failed, so I replaced the SSH library.",
                             ],
                         },
                         {
@@ -408,7 +408,7 @@ export const en: Content = {
                         { label: "Result", text: "The runtime, database and communication libraries moved to supported versions, now in use at some customer sites. The way back and the deployment order are documented." },
                         {
                             label: "Limits",
-                            text: "I did not test Linux servers separately during the migration, so the SSH problem surfaced a month later. Security key login was checked only at compile time, and tests against public servers prove only communication compatibility.",
+                            text: "I did not test Linux servers separately during the migration, so the SSH problem surfaced a month later.",
                         },
                     ],
                     links: [
@@ -432,9 +432,9 @@ export const en: Content = {
                         {
                             label: "Repeating scheduled job",
                             items: [
-                                "Symptom: a password change job ran about 600 times a day, and the passwords of some cameras were lost.",
+                                "Symptom: a password change job ran about 600 times a day, and some cameras became inaccessible.",
                                 "Cause: a video management server integration error ended the job abnormally, so its next run time was never updated. The scheduler, which runs every minute, kept starting the same job.",
-                                "Response: I applied a patch on site and recovered the cameras by finding their earlier passwords in the logs.",
+                                "Response: I went to the site, applied a patch and recovered the cameras.",
                             ],
                         },
                         {
@@ -508,7 +508,7 @@ export const en: Content = {
                         },
                         {
                             label: "Audit records",
-                            text: "Key events must be recorded with the time, the actor and the outcome. I added the missing records for failed logins, ended sessions and access attempts from blocked IP addresses.",
+                            text: "Key events must be recorded with the time, the actor and the outcome. I added records for failed logins, ended sessions and access attempts from blocked IP addresses.",
                         },
                         {
                             label: "Backup and recovery",
@@ -570,7 +570,7 @@ export const en: Content = {
                             text: "I found verdicts the AI had added without evidence and had them removed. When the result cannot be known, the tool says so instead of reporting success or failure.",
                         },
                         { label: "Without devices", text: "A fake camera server lets me check repeatedly that verdicts have not changed." },
-                        { label: "Limits", text: "So far only I use the tool, so its effect in the field is unconfirmed." },
+                        { label: "Limits", text: "Only I use the tool for now, and I have not measured its effect." },
                     ],
                 },
             ],
