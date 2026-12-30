@@ -239,7 +239,7 @@ export const en: Content = {
             ],
         },
         broadcastScreen: {
-            caption: "Analysis of a fake broadcast stream made for testing. It contains no real broadcast data.",
+            caption: "Analysis of fake data made for testing. It contains no real broadcast or subscriber data.",
             open: "View full size",
             items: [
                 {
@@ -249,6 +249,14 @@ export const en: Content = {
                     title: "Stream analysis",
                     text: "Selecting the video or audio of a channel on the left shows how much of it is encrypted on the right. Here, the video and audio of channel 101 are both fully encrypted.",
                     alt: "Stream analysis screen with two channels on the left and 100% encryption for the video and audio of channel 101 on the right",
+                },
+                {
+                    src: "/broadcast/emm.png",
+                    width: 1800,
+                    height: 1066,
+                    title: "Viewing entitlement (EMM) check",
+                    text: "Finds entitlement messages in a saved file or live data, and lists the type, size and target number of each one.",
+                    alt: "Entitlement check screen with file and network inputs at the top and the type, version, size and target number of each message below",
                 },
             ],
         },
@@ -484,7 +492,7 @@ export const en: Content = {
                     id: "design",
                     title: "Design",
                     rows: [
-                        { label: "Why I built it", text: "Whenever a password would not change on a particular camera, someone had to open the logs and look for the cause. I wanted field installers without deep product knowledge to be able to find it too." },
+                        { label: "Why I built it", text: "Many installation sites are on closed networks. Log files are hard to take out, phones often cannot be used to photograph a screen, and distant sites are hard to revisit. I built the tool to confirm during the first installation that camera passwords change correctly and, if they do not, to find and fix the cause on the spot." },
                         {
                             label: "Definition of success",
                             text: "A normal response does not count. Success means logging in again with the new password. Steps run in order, and the first one that fails is reported as the cause.",
