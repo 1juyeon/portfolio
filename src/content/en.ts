@@ -80,11 +80,11 @@ export const en: Content = {
     },
     ai: {
         title: "Working with AI",
-        note: "AI writes code quickly. I set the criteria and check the results.",
+        note: "I use AI for implementation and research. Design decisions and verification stay with me.",
         rows: [
-            { label: "What I hand to AI", text: "Writing code, looking up specifications and writing tests. I built the camera diagnostic tool and the customer inquiry classifier this way." },
-            { label: "What I decide", text: "What to build, what to leave out and what counts as success. For the diagnostic tool, success means logging in again with the new password, not a normal response from the camera." },
-            { label: "How I check", text: "Repeated tests against a fake camera, then hands-on checks of the results with real cameras." },
+            { label: "Where I use it", text: "Writing and changing code, writing tests, and researching specifications and libraries, which cuts down repetitive work." },
+            { label: "What I decide", text: "I set the requirements, scope, design direction and success criteria before handing over any implementation." },
+            { label: "How I verify", text: "I check the reasoning and behavior of AI-written code before using it. I remove unsupported assumptions and confirm results with tests and in real environments." },
         ],
         links: [
             { slug: "camera-diagnostic", label: "Camera password change diagnostics" },
